@@ -1,23 +1,28 @@
-# A Choén HRM · Đồ án Web PHP
+# A Choén HRM · Laravel và Blade
 
-Giai đoạn 1 gồm lược đồ dữ liệu, PDO, đăng nhập, đăng xuất và kiểm tra ba vai trò. Sau khi đăng nhập, trang **Tài khoản** hiển thị tên, vai trò và nút đăng xuất. Quản trị viên có thêm liên kết kiểm tra quyền. Trang tổng quan và các nghiệp vụ sẽ được triển khai trong những giai đoạn tiếp theo.
+Bản đồ án chạy tại **http://localhost/php-study/achoen-php/**. Laravel 12 render Blade với CSS và JavaScript tĩnh. Phần hiện tại gồm đăng nhập/đăng xuất, kiểm tra phiên và trạng thái tài khoản, Dashboard theo vai trò, thanh bên responsive, thanh trên, tìm trang và hai chế độ màu. Các mục nghiệp vụ trong thanh bên sẽ mở theo phase đã duyệt.
 
-## Cài đặt trên XAMPP
+## Chạy trên XAMPP
 
-1. Chép thư mục dự án vào `htdocs/achoen-php`. Giữ tệp `.htaccess` khi sao chép.
-2. Mở XAMPP Control Panel và bật **Apache** cùng **MySQL**. PHP cần extension `pdo_mysql`. Apache cần bật `mod_rewrite` và cho phép `AllowOverride All` trong thư mục dự án để áp dụng quy tắc truy cập trong `.htaccess`.
-3. Mở `http://localhost/phpmyadmin`, chọn **Import/Nhập**, chọn `database/achoen_php.sql`, rồi thực hiện nhập. Tệp tạo và chọn cơ sở dữ liệu `achoen_php`. Nhập một lần trên cơ sở dữ liệu mới. Tài khoản dùng để nhập cần quyền tạo cơ sở dữ liệu và bảng.
-4. Sao chép `config/database.example.php` thành `config/database.php`. Điền đúng host, cổng, tên và mật khẩu của tài khoản MariaDB cục bộ có quyền đọc và cập nhật trên `achoen_php` cho Giai đoạn 1. Tên cơ sở dữ liệu được cố định trong PHP. Nếu dùng cổng MySQL khác, sửa `port`.
-5. Mở `http://localhost/achoen-php/` và đăng nhập. Kiểm tra `http://localhost/achoen-php/config/database.php` và `http://localhost/achoen-php/database/achoen_php.sql` trả 403 hoặc 404.
+1. Bật Apache và MariaDB của XAMPP. Đặt workspace dưới đường dẫn web `/php-study/achoen-php/`, ví dụ qua thư mục hoặc liên kết `htdocs/php-study` đã cấu hình. Bật `mod_rewrite` và cho phép Apache đọc `.htaccess`. File này chỉ cho truy cập điểm vào, các route hiện hành và tài nguyên tĩnh được liệt kê.
+2. Trong `laravel-app`, cài dependencies từ lockfile bằng Composer chạy với PHP 8.2.12 của XAMPP. Trên máy Linux hiện tại, dùng `/opt/lampp/bin/php /usr/bin/composer --working-dir=laravel-app install --no-dev` từ thư mục dự án. Máy mở ứng dụng cần thư mục `vendor/` đã được cài và các tài nguyên tĩnh trong `laravel-app/public/assets`.
+3. Tạo `laravel-app/.env` từ `laravel-app/.env.example`, đặt thông tin MariaDB cục bộ cho database `achoen_php` tại cổng 3306. Tạo khóa bằng `/opt/lampp/bin/php laravel-app/artisan key:generate`. Cấp quyền đọc `.env` và quyền ghi `laravel-app/storage`, `laravel-app/bootstrap/cache` cho tài khoản worker Apache. Kiểm tra tài khoản worker thực tế, vì cấu hình có thể dùng `nobody` hoặc một tên khác.
+4. Nếu schema đã chuyển, dùng `/opt/lampp/bin/php laravel-app/artisan migrate:status` để kiểm tra. Với bộ dữ liệu Phase 1, làm theo phần chuyển schema bên dưới. Mở URL trên và xác nhận các URL `/laravel-app/.env`, `/backend/routes/api.php`, `/config/database.php` dưới URL ứng dụng trả 403.
 
-| Vai trò | Email mẫu | Mật khẩu mẫu |
+| Vai trò | Email demo local | Mật khẩu |
 | --- | --- | --- |
 | Quản trị viên | `admin@achoen.com` | `Admin123` |
 | Quản lý | `manager@achoen.com` | `Manager123` |
 | Nhân viên | `employee@achoen.com` | `Employee123` |
 
-Nếu đã nhập dữ liệu demo cũ, mở cơ sở dữ liệu `achoen_php` trong phpMyAdmin và nhập riêng tệp [update_demo_accounts.sql](database/update_demo_accounts.sql). Giữ nguyên cơ sở dữ liệu hiện có.
+## Chuyển schema Phase 1
 
-Kiểm tra phân quyền bằng cách đăng nhập với từng tài khoản và truy cập `http://localhost/achoen-php/index.php?page=admin-access`. Quản trị viên thấy trang xác nhận quyền. Quản lý và nhân viên nhận HTTP 403. Khi chưa đăng nhập, đường dẫn chuyển về trang đăng nhập.
+1. Sao lưu database `achoen_php` trước khi đổi schema. Với cài đặt mới chỉ cần dữ liệu mẫu, [SQL Phase 1](database/achoen_php.sql) có thể tạo nguồn mẫu để chạy quy trình dưới đây. Chỉ nhập file này vào database mới trống.
+2. Tạo schema staging MariaDB cục bộ `achoen_php_laravel_check` với utf8mb4. Dùng `DB_DATABASE=achoen_php_laravel_check /opt/lampp/bin/php laravel-app/artisan migrate`, rồi chạy [import_phase1.sql](laravel-app/database/upgrade/import_phase1.sql) trên schema staging. Script đọc dữ liệu từ `achoen_php` và giữ các ID khi đổi cấu trúc cột.
+3. Nếu dùng ba tài khoản mẫu, chạy `DB_DATABASE=achoen_php_laravel_check /opt/lampp/bin/php laravel-app/database/upgrade/demo_accounts.php`. Script này chỉ dành cho local và tạo hash bằng Laravel.
+4. Đặt bản sao lưu không rỗng trong `.local-backups/achoen_php-before-laravel-*.sql`. Chạy `/opt/lampp/bin/php laravel-app/database/upgrade/switch.php` để đối chiếu bảng và số dòng. Thêm `--apply` sau khi đã kiểm tra staging và đã dừng ghi dữ liệu Phase 1. Lệnh chuyển các bảng Laravel sang `achoen_php` và giữ bảng cũ dưới tiền tố `phase1_`.
+5. Đăng nhập đủ ba vai trò. Giữ bản sao lưu cho đến khi nghiệm thu. Quay lui bằng checkpoint Git `3561584` và khôi phục dữ liệu từ backup sau khi bảo toàn các thay đổi mới nếu có.
 
-Xem [kế hoạch chuyển đổi](docs/PHP_CONVERSION_PLAN.md) và [tài liệu hệ thống tham chiếu](docs/architecture.md).
+Mã Laravel và Next.js tham chiếu nằm ở `backend/` và `frontend/`. Tài liệu quyết định kiến trúc ở [kế hoạch chuyển đổi](docs/PHP_CONVERSION_PLAN.md).
+
+Ảnh chụp từ XAMPP: [Đăng nhập](docs/screenshots/laravel-login-light.png), [Dashboard sáng](docs/screenshots/laravel-dashboard-light.png), [Dashboard tối](docs/screenshots/laravel-dashboard-dark.png), [Dashboard mobile](docs/screenshots/laravel-dashboard-mobile-dark.png).

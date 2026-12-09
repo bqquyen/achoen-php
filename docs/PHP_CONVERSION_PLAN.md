@@ -1,6 +1,6 @@
 # Kế hoạch chuyển A Choén HRM sang Laravel MVC và Blade
 
-**Trạng thái — đề xuất kiến trúc trước Phase 2, cập nhật 09/12/2026.** Phase 1 PHP thuần đã cung cấp bản demo đăng nhập, phân quyền và lược đồ riêng. Bước hiện tại chỉ phân tích và cập nhật tài liệu. Việc tạo ứng dụng Laravel, chuyển dữ liệu và triển khai Phase 2 chờ duyệt. Mọi tham chiếu mã nguồn trong tài liệu này đều thuộc bản sao `achoen-php`.
+**Trạng thái — đã triển khai nền tảng Laravel 12, Session Auth và Dashboard Blade trên XAMPP cục bộ.** Bước cầu nối đã chuyển dữ liệu Phase 1 sang schema Laravel, giữ backup và các bảng cũ. Các module nghiệp vụ tiếp theo chờ duyệt. Mọi tham chiếu mã nguồn trong tài liệu thuộc bản sao `achoen-php`.
 
 ## 1. Kiến trúc và tương thích XAMPP
 
@@ -73,4 +73,4 @@ Phase 1 PHP thuần và schema Laravel có khác biệt thực tế, ví dụ `u
 | UI lệch hoặc âm thầm lệ thuộc build Node | So sánh screenshot theo trang, kiểm tra tài nguyên cục bộ trên Apache và chạy với mọi dev server frontend đã tắt. |
 | Hai runtime ghi cùng database hoặc nhầm môi trường | Chỉ thử bản mới trên schema kiểm thử riêng, xác minh cấu hình trước chạy migration và chỉ chuyển URL sau khi có bản sao lưu cùng phương án quay về Phase 1. |
 
-**Điểm dừng hiện tại.** Duyệt kiến trúc và phạm vi bước cầu nối trước khi tạo scaffold, thay đổi dữ liệu hoặc triển khai Phase 2.
+**Điểm dừng hiện tại.** Duyệt nền tảng đã triển khai, xác thực và giao diện Dashboard trước khi mở các module nghiệp vụ tiếp theo.

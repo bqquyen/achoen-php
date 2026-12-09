@@ -1,6 +1,9 @@
-Options -Indexes
+# Điểm vào giới hạn cho URL XAMPP /php-study/achoen-php/.
+Options -Indexes -MultiViews
 DirectoryIndex index.php
-
 RewriteEngine On
-RewriteRule ^(?:$|index\.php$|assets/(?:css/app\.css|js/(?:theme|login)\.js|images/login-bg\.jpg)$) - [L]
+
+RewriteRule ^(?:index\.php)?$ - [L]
+RewriteRule ^assets/(css/(?:app|dashboard)\.css|js/(?:theme|login|dashboard)\.js|images/login-bg\.jpg)$ laravel-app/public/assets/$1 [END]
+RewriteRule ^(?:login|logout|dashboard)/?$ index.php [END]
 RewriteRule ^ - [F]

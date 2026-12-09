@@ -69,3 +69,16 @@ pnpm-debug.log*
 
 # Native PHP local database configuration
 /config/database.php
+
+# Local Laravel runtime and database backups
+/.local-backups/
+/laravel-app/.composer-local/
+/laravel-app/bootstrap/cache/*.php
+/laravel-app/storage/framework/cache/data/*
+/laravel-app/storage/framework/sessions/*
+/laravel-app/storage/framework/views/*
+/laravel-app/storage/logs/*
+!/laravel-app/storage/framework/cache/data/.gitkeep
+!/laravel-app/storage/framework/sessions/.gitkeep
+!/laravel-app/storage/framework/views/.gitkeep
+!/laravel-app/storage/logs/.gitkeep
