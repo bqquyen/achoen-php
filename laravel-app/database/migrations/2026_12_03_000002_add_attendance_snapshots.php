@@ -11,7 +11,7 @@ return new class extends Migration
     {
         if (DB::table('attendances')->select('work_schedule_id')->whereNotNull('work_schedule_id')
             ->groupBy('work_schedule_id')->havingRaw('COUNT(*) > 1')->exists()) {
-            throw new RuntimeException('Resolve duplicate attendance records for the same work schedule before applying Phase 4B.');
+            throw new RuntimeException('Resolve duplicate attendance records for the same work schedule before adding the attendance uniqueness constraint.');
         }
 
         Schema::table('attendances', function (Blueprint $table) {

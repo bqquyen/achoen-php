@@ -19,10 +19,12 @@
     });
 
     document.getElementById('theme-toggle').addEventListener('click', () => {
-        const dark = document.documentElement.classList.toggle('dark');
-        document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
-        try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch {}
+        window.setHrmTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark');
     });
+
+    for (const button of document.querySelectorAll('[data-theme-choice]')) {
+        button.addEventListener('click', () => window.setHrmTheme(button.dataset.themeChoice));
+    }
 
     const search = document.getElementById('search-input');
     const searchItems = document.querySelectorAll('[data-search-item]');

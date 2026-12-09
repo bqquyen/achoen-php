@@ -138,7 +138,7 @@ Không triển khai: bán hàng/POS, quản lý thực đơn, kho hàng, nguyên
 - Giờ làm hợp lệ của người hưởng lương giờ dùng đơn giá thông thường, kể cả giờ tăng ca. Lương cố định giữ nguyên theo mức đã duyệt. Ngoài phạm vi gồm hệ số tăng ca theo luật, tiền nghỉ phép, tính tự động thưởng, phụ cấp, khoản phạt, thuế, bảo hiểm và các khoản theo luật. Phép đã duyệt không phát sinh giờ lương theo giờ và không tự làm giảm lương cố định. Khoảng giờ thực tế giao với phép đã duyệt vẫn cần đối soát.
 - Phụ cấp hoặc khấu trừ thủ công dùng số nguyên VND, yêu cầu lý do và lưu người thao tác cùng giá trị cũ và mới trong audit. Tổng lương bằng lương theo quy tắc đã chọn cộng phụ cấp rồi trừ khấu trừ. Các quy tắc này phục vụ đồ án HRM.
 - Trạng thái bảng lương theo F09 là `draft → confirmed → paid`. Bản nháp có thể tính lại. Chặn xác nhận nếu còn dữ liệu chưa đủ điều kiện hoặc nguồn đã thay đổi. Các trạng thái sau xác nhận giữ nguyên số tiền và nguồn đã chụp. Ghi nhận thanh toán là thao tác cập nhật trạng thái có audit.
-- Admin quản lý kỳ và bảng lương, xác nhận, ghi nhận thanh toán và xem số liệu tài chính. Theo F17, nhân viên chỉ xem bảng lương của mình sau khi xác nhận. Quản lý chỉ xem báo cáo vận hành của cửa hàng được phân công. Xem [API tính lương và báo cáo](payroll-api.md) để biết quyền và quy trình xác minh.
+- Admin quản lý kỳ và bảng lương, xác nhận, ghi nhận thanh toán và xem số liệu tài chính. Theo F17, nhân viên chỉ xem bảng lương của mình sau khi xác nhận. Quản lý chỉ xem báo cáo vận hành của cửa hàng được phân công. Xem [hướng dẫn đồ án](../README.md) và [ràng buộc cơ sở dữ liệu](DATABASE.md).
 
 ### Phase 5.1 — Bảo mật và toàn vẹn bảng lương
 

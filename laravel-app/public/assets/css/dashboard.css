@@ -97,3 +97,6 @@ dialog::backdrop { background: #0006; }
     .dashboard-grid.wide { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
 }
 @media (min-width: 1280px) { #main-content { padding: 2rem; } }
+
+.theme-options { display: flex; flex-wrap: wrap; gap: .5rem; }
+.theme-options [aria-pressed="true"] { color: var(--accent-foreground); background: var(--accent); border-color: var(--ring); }

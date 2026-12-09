@@ -13,7 +13,7 @@
     $work = [['Chấm công','check','attendance.index'], ['Nghỉ phép','leave','leave-requests.index'], ['Đổi ca','swap','exchange-requests.index']];
     if (!$user->isManager()) $work[] = [$employee ? 'Phiếu lương của tôi' : 'Bảng lương','card','payroll.index'];
     if (!$employee) $work[] = ['Báo cáo','chart','reports.index'];
-    $work[] = ['Cài đặt','settings',null];
+    $work[] = ['Cài đặt','settings','settings'];
     $groups = [
         '' => [['Tổng quan','dashboard','dashboard']],
         'Nhân sự' => [...$people, [$employee ? 'Lịch làm việc của tôi' : 'Lịch làm việc','calendar','schedules.index']],
@@ -41,6 +41,7 @@
                 <div class="account-popover">
                     <p>{{ $user->name }}<small>{{ $user->email }}</small></p>
                     <a href="{{ route('profile.show') }}" class="button ghost"><x-icon name="user" /> Hồ sơ cá nhân</a>
+                    <a href="{{ route('settings') }}" class="button ghost"><x-icon name="settings" /> Cài đặt giao diện</a>
                     <form method="post" action="{{ route('logout') }}">@csrf<button type="submit" class="button ghost">Đăng xuất</button></form>
                 </div>
             </details>
@@ -52,7 +53,7 @@
     <header><h2 id="page-search-title">Tìm trang</h2><button type="button" class="button ghost icon-button" data-close aria-label="Đóng tìm trang"><x-icon name="close" /></button></header>
     <input type="search" id="search-input" aria-label="Tên trang" placeholder="Ví dụ: Tổng quan" autofocus>
     @foreach([...array_merge(...array_values($groups)), ['Hồ sơ cá nhân','user','profile.show']] as [$name, $icon, $destination])
-        @if($destination)<a data-search-item href="{{ route($destination) }}"><x-icon :name="$icon" /> {{ $name }}</a>@endif
+        <a data-search-item href="{{ route($destination) }}"><x-icon :name="$icon" /> {{ $name }}</a>
     @endforeach
     <p data-search-empty hidden>Không tìm thấy trang phù hợp.</p>
 </dialog>

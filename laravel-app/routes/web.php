@@ -52,6 +52,7 @@ Route::middleware(['auth', 'account.eligible'])->group(function () {
     Route::resource('employees', EmployeeController::class);
     Route::resource('stores', StoreController::class);
     Route::resource('positions', PositionController::class);
+    Route::view('settings', 'settings.index')->name('settings');
     Route::get('profile', [ProfileController::class, 'show'])->name('profile.show');
     Route::put('profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::view('profile/password', 'profile.password')->name('profile.password.edit');
