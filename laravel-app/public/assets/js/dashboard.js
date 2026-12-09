@@ -25,12 +25,15 @@
     });
 
     const search = document.getElementById('search-input');
-    const searchItem = document.querySelector('[data-search-item]');
+    const searchItems = document.querySelectorAll('[data-search-item]');
     const empty = document.querySelector('[data-search-empty]');
     const normalize = (value) => value.toLocaleLowerCase('vi').normalize('NFD').replace(/\p{M}/gu, '').replaceAll('đ', 'd');
     search.addEventListener('input', () => {
-        searchItem.hidden = !normalize(searchItem.textContent).includes(normalize(search.value.trim()));
-        empty.hidden = !searchItem.hidden;
+        const term = normalize(search.value.trim());
+        for (const item of searchItems) {
+            item.hidden = !normalize(item.textContent).includes(term);
+        }
+        empty.hidden = Array.from(searchItems).some((item) => !item.hidden);
     });
     search.closest('dialog').addEventListener('close', () => {
         search.value = '';

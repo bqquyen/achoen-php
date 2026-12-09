@@ -12,7 +12,8 @@
             @if($label)<p>{{ $label }}</p>@endif
             @foreach($items as [$name, $icon, $destination])
                 @if($destination)
-                    <a class="nav-entry active" aria-current="page" href="{{ route($destination) }}" title="{{ $name }}"><x-icon :name="$icon" /><span>{{ $name }}</span></a>
+                    @php($active = request()->routeIs(str_replace('.index', '.*', $destination)))
+                    <a @class(['nav-entry', 'active' => $active]) @if($active) aria-current="page" @endif href="{{ route($destination) }}" title="{{ $name }}"><x-icon :name="$icon" /><span>{{ $name }}</span></a>
                 @else
                     <span class="nav-entry" aria-disabled="true" title="{{ $name }} · Chưa mở"><x-icon :name="$icon" /><span>{{ $name }}</span></span>
                 @endif

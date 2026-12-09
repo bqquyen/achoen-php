@@ -8,7 +8,7 @@
     $user = auth()->user();
     $employee = $user->isEmployee();
     $people = $employee ? [] : [
-        ['Nhân viên','users',null], ['Cửa hàng','store',null], ['Chức vụ','case',null], ['Ca làm','clock',null],
+        ['Nhân viên','users','employees.index'], ['Cửa hàng','store','stores.index'], ['Chức vụ','case','positions.index'], ['Ca làm','clock',null],
     ];
     $work = [['Chấm công','check',null], ['Nghỉ phép','leave',null], ['Đổi ca','swap',null]];
     if (!$user->isManager()) $work[] = [$employee ? 'Phiếu lương của tôi' : 'Bảng lương','card',null];
@@ -28,7 +28,10 @@
         <header class="topbar">
             <button class="button ghost icon-button desktop-toggle" type="button" aria-controls="desktop-sidebar" aria-expanded="true" aria-label="Thu gọn thanh bên"><x-icon name="panel" /></button>
             <button class="button ghost icon-button mobile-toggle" type="button" data-dialog="mobile-sidebar" aria-label="Mở menu"><x-icon name="menu" /></button>
-            <span class="breadcrumb" aria-current="page">@yield('title', 'Tổng quan')</span>
+            <nav class="breadcrumb" aria-label="Đường dẫn">
+                @unless(request()->routeIs('dashboard'))<a href="{{ route('dashboard') }}">Tổng quan</a><span aria-hidden="true">›</span>@endunless
+                <span aria-current="page">@yield('breadcrumb', 'Tổng quan')</span>
+            </nav>
             <button class="button ghost icon-button" type="button" data-dialog="page-search" aria-label="Tìm trang"><x-icon name="search" /></button>
             <button class="button ghost icon-button" type="button" id="theme-toggle" aria-label="Chuyển chế độ sáng hoặc tối">
                 <x-icon name="moon" class="moon-icon" /><x-icon name="sun" class="sun-icon" />
@@ -37,6 +40,7 @@
                 <summary class="button ghost" aria-label="Tài khoản"><span class="account-avatar"><x-icon name="user" /></span><span class="account-name">{{ $user->name }}</span><x-icon name="down" class="account-chevron" /></summary>
                 <div class="account-popover">
                     <p>{{ $user->name }}<small>{{ $user->email }}</small></p>
+                    <a href="{{ route('profile.show') }}" class="button ghost"><x-icon name="user" /> Hồ sơ cá nhân</a>
                     <form method="post" action="{{ route('logout') }}">@csrf<button type="submit" class="button ghost">Đăng xuất</button></form>
                 </div>
             </details>
@@ -47,7 +51,9 @@
 <dialog class="page-search card" id="page-search" aria-labelledby="page-search-title">
     <header><h2 id="page-search-title">Tìm trang</h2><button type="button" class="button ghost icon-button" data-close aria-label="Đóng tìm trang"><x-icon name="close" /></button></header>
     <input type="search" id="search-input" aria-label="Tên trang" placeholder="Ví dụ: Tổng quan" autofocus>
-    <a data-search-item href="{{ route('dashboard') }}"><x-icon name="dashboard" /> Tổng quan</a>
+    @foreach([...array_merge(...array_values($groups)), ['Hồ sơ cá nhân','user','profile.show']] as [$name, $icon, $destination])
+        @if($destination)<a data-search-item href="{{ route($destination) }}"><x-icon :name="$icon" /> {{ $name }}</a>@endif
+    @endforeach
     <p data-search-empty hidden>Không tìm thấy trang phù hợp.</p>
 </dialog>
 @endsection

@@ -1,6 +1,6 @@
 # A Choén HRM · Laravel và Blade
 
-Bản đồ án chạy tại **http://localhost/php-study/achoen-php/**. Laravel 12 render Blade với CSS và JavaScript tĩnh. Phần hiện tại gồm đăng nhập/đăng xuất, kiểm tra phiên và trạng thái tài khoản, Dashboard theo vai trò, thanh bên responsive, thanh trên, tìm trang và hai chế độ màu. Các mục nghiệp vụ trong thanh bên sẽ mở theo phase đã duyệt.
+Bản đồ án chạy tại **http://localhost/php-study/achoen-php/**. Laravel 12 render Blade với CSS và JavaScript tĩnh. Phần hiện tại gồm đăng nhập/đăng xuất, kiểm tra phiên và trạng thái tài khoản, Dashboard theo vai trò, thanh bên responsive, thanh trên, tìm trang và hai chế độ màu. Phase 3 đã mở Nhân viên, Cửa hàng, Chức vụ và Hồ sơ cá nhân. Các mục nghiệp vụ tiếp theo trên thanh bên sẽ mở theo phase đã duyệt.
 
 ## Chạy trên XAMPP
 
@@ -26,3 +26,10 @@ Bản đồ án chạy tại **http://localhost/php-study/achoen-php/**. Laravel
 Mã Laravel và Next.js tham chiếu nằm ở `backend/` và `frontend/`. Tài liệu quyết định kiến trúc ở [kế hoạch chuyển đổi](docs/PHP_CONVERSION_PLAN.md).
 
 Ảnh chụp từ XAMPP: [Đăng nhập](docs/screenshots/laravel-login-light.png), [Dashboard sáng](docs/screenshots/laravel-dashboard-light.png), [Dashboard tối](docs/screenshots/laravel-dashboard-dark.png), [Dashboard mobile](docs/screenshots/laravel-dashboard-mobile-dark.png).
+
+## Phase 3 · Core HRM
+
+- Admin thêm/sửa/xóa nhân viên, cửa hàng và chức vụ. Vai trò đăng nhập được chọn khi tạo tài khoản nhân viên, theo luồng QLDA tham chiếu.
+- Manager quản lý nhân viên thường trong cửa hàng của mình, xem cửa hàng được phân công và chức vụ. Thông tin đơn giá lương chỉ dành cho Admin.
+- Employee xem và cập nhật hồ sơ của mình, đổi mật khẩu và xem chi tiết nhân viên của chính mình.
+- Ảnh từ XAMPP: [Nhân viên](docs/screenshots/core-hrm-employees.png), [Hộp thoại thêm nhân viên](docs/screenshots/core-hrm-employee-modal.png), [Nhân viên mobile](docs/screenshots/core-hrm-employees-mobile.png), [Cửa hàng](docs/screenshots/core-hrm-stores.png), [Chức vụ chế độ tối](docs/screenshots/core-hrm-positions-dark.png), [Hồ sơ](docs/screenshots/core-hrm-profile-dark.png).

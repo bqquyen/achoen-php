@@ -1,6 +1,6 @@
 # Kế hoạch chuyển A Choén HRM sang Laravel MVC và Blade
 
-**Trạng thái — đã triển khai nền tảng Laravel 12, Session Auth và Dashboard Blade trên XAMPP cục bộ.** Bước cầu nối đã chuyển dữ liệu Phase 1 sang schema Laravel, giữ backup và các bảng cũ. Các module nghiệp vụ tiếp theo chờ duyệt. Mọi tham chiếu mã nguồn trong tài liệu thuộc bản sao `achoen-php`.
+**Trạng thái — đã triển khai Laravel Foundation và Phase 3 Core HRM trên XAMPP cục bộ.** Bước cầu nối đã chuyển dữ liệu Phase 1 sang schema Laravel, giữ backup và các bảng cũ. Đã mở Nhân viên, Cửa hàng, Chức vụ và Hồ sơ cá nhân. Các module lịch, chấm công và nghiệp vụ tiếp theo chờ duyệt. Mọi tham chiếu mã nguồn trong tài liệu thuộc bản sao `achoen-php`.
 
 ## 1. Kiến trúc và tương thích XAMPP
 
@@ -56,10 +56,10 @@ Phase 1 PHP thuần và schema Laravel có khác biệt thực tế, ví dụ `u
 | Bước | Tiêu chí nghiệm thu | Giờ |
 | --- | --- | --- |
 | Cầu nối Phase 1 → Laravel | Lockfile mới qua kiểm tra platform/audit; Apache chạy từ public; migrations và seed chạy trên MariaDB kiểm thử; ba vai trò đăng nhập/đăng xuất, sai vai trò bị chặn, CSRF và account eligibility hoạt động; login đạt đối chiếu UI. | 8–12 |
-| Phase 2 · Layout và danh mục | Blade shell, sidebar, theme và CRUD Nhân viên/Cửa hàng/Chức vụ; filter và phân trang giữ query; Manager chỉ thao tác trong phạm vi và không nâng quyền tài khoản. | 10–15 |
-| Phase 3 · Lịch và chấm công | CRUD ca, phân lịch/personal agenda, ca qua đêm và check-in/out; các ca trùng và lần chấm công trùng bị chặn; có kiểm thử MariaDB. | 12–18 |
-| Phase 4 · Nghỉ phép và đổi ca | Submit, withdraw, phản hồi và phê duyệt theo đúng quyền; lịch và trạng thái đổi cùng giao dịch; chặn dữ liệu đã thay đổi hoặc xung đột. | 10–16 |
-| Phase 5 · Dashboard, lương và báo cáo | Dashboard theo vai trò, đồ thị và tổng đối chiếu được, lương có ca tính tay đối chứng, Employee chỉ xem phiếu của mình đã chốt. | 12–18 |
+| Phase 3 · Core HRM | Blade shell, sidebar, theme và CRUD Nhân viên/Cửa hàng/Chức vụ; filter và phân trang giữ query; Manager chỉ thao tác trong phạm vi và không nâng quyền tài khoản. | 10–15 |
+| Tiếp theo · Lịch và chấm công | CRUD ca, phân lịch/personal agenda, ca qua đêm và check-in/out; các ca trùng và lần chấm công trùng bị chặn; có kiểm thử MariaDB. | 12–18 |
+| Nghỉ phép và đổi ca | Submit, withdraw, phản hồi và phê duyệt theo đúng quyền; lịch và trạng thái đổi cùng giao dịch; chặn dữ liệu đã thay đổi hoặc xung đột. | 10–16 |
+| Lương và báo cáo | Dashboard theo vai trò, đồ thị và tổng đối chiếu được, lương có ca tính tay đối chứng, Employee chỉ xem phiếu của mình đã chốt. | 12–18 |
 | Bàn giao XAMPP | Kiểm tra trên XAMPP sạch, diễn tập chuyển và hoàn tác dữ liệu Phase 1, xác nhận vận hành khi Node.js không chạy, nghiệm thu giao diện và viết hướng dẫn bảo vệ. | 8–12 |
 
 ## 6. Rủi ro và điểm quyết định
@@ -73,4 +73,4 @@ Phase 1 PHP thuần và schema Laravel có khác biệt thực tế, ví dụ `u
 | UI lệch hoặc âm thầm lệ thuộc build Node | So sánh screenshot theo trang, kiểm tra tài nguyên cục bộ trên Apache và chạy với mọi dev server frontend đã tắt. |
 | Hai runtime ghi cùng database hoặc nhầm môi trường | Chỉ thử bản mới trên schema kiểm thử riêng, xác minh cấu hình trước chạy migration và chỉ chuyển URL sau khi có bản sao lưu cùng phương án quay về Phase 1. |
 
-**Điểm dừng hiện tại.** Duyệt nền tảng đã triển khai, xác thực và giao diện Dashboard trước khi mở các module nghiệp vụ tiếp theo.
+**Điểm dừng hiện tại.** Duyệt Core HRM trước khi mở các module nghiệp vụ tiếp theo.

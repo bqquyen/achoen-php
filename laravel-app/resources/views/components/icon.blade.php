@@ -21,6 +21,7 @@
         @case('moon') <path d="M20 15a8.5 8.5 0 0 1-11-11 8.5 8.5 0 1 0 11 11Z"/> @break
         @case('sun') <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M19 5l-1 1M6 18l-1 1"/> @break
         @case('down') <path d="m6 9 6 6 6-6"/> @break
+        @case('plus') <path d="M12 5v14M5 12h14"/> @break
         @case('arrow') <path d="M7 17 17 7M7 7h10v10"/> @break
     @endswitch
 </svg>

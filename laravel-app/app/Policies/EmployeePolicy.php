@@ -38,7 +38,7 @@ class EmployeePolicy
         }
 
         if ($user->isManager()) {
-            return $employee->store_id === $user->employee?->store_id;
+            return $employee->store_id === $user->employee?->store_id && $employee->user?->isEmployee();
         }
 
         return false;
