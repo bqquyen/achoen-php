@@ -1,0 +1,6 @@
+Options -Indexes
+DirectoryIndex index.php
+
+RewriteEngine On
+RewriteRule ^(?:$|index\.php$|assets/(?:css/app\.css|js/(?:theme|login)\.js|images/login-bg\.jpg)$) - [L]
+RewriteRule ^ - [F]
