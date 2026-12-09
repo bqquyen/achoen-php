@@ -8,15 +8,15 @@
     $user = auth()->user();
     $employee = $user->isEmployee();
     $people = $employee ? [] : [
-        ['Nhân viên','users','employees.index'], ['Cửa hàng','store','stores.index'], ['Chức vụ','case','positions.index'], ['Ca làm','clock',null],
+        ['Nhân viên','users','employees.index'], ['Cửa hàng','store','stores.index'], ['Chức vụ','case','positions.index'], ['Ca làm','clock','shifts.index'],
     ];
-    $work = [['Chấm công','check',null], ['Nghỉ phép','leave',null], ['Đổi ca','swap',null]];
+    $work = [['Chấm công','check','attendance.index'], ['Nghỉ phép','leave',null], ['Đổi ca','swap',null]];
     if (!$user->isManager()) $work[] = [$employee ? 'Phiếu lương của tôi' : 'Bảng lương','card',null];
     if (!$employee) $work[] = ['Báo cáo','chart',null];
     $work[] = ['Cài đặt','settings',null];
     $groups = [
         '' => [['Tổng quan','dashboard','dashboard']],
-        'Nhân sự' => [...$people, [$employee ? 'Lịch làm việc của tôi' : 'Lịch làm việc','calendar',null]],
+        'Nhân sự' => [...$people, [$employee ? 'Lịch làm việc của tôi' : 'Lịch làm việc','calendar','schedules.index']],
         'Nghiệp vụ' => $work,
     ];
 @endphp

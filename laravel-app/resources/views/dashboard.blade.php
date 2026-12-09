@@ -19,7 +19,7 @@
         <h1>{{ $management ? 'Tổng quan vận hành' : 'Xin chào, '.$data['name'] }}</h1>
         @if($management)<p>{{ $data['store_name'] ?? 'Tất cả cửa hàng A Choén' }}</p>@endif
     </div>
-    <button class="button button-primary" type="button" disabled title="Chưa mở">{{ $management ? 'Xem lịch làm việc' : 'Mở chấm công' }} <x-icon name="arrow" /></button>
+    <a class="button button-primary" href="{{ route($management ? 'schedules.index' : 'attendance.index') }}">{{ $management ? 'Xem lịch làm việc' : 'Mở chấm công' }} <x-icon name="arrow" /></a>
 </header>
 
 @if($management)
@@ -41,7 +41,7 @@
     <section class="card current-shift"><span><x-icon name="clock" /></span><div>
         <h2>{{ $current?->shift?->name ?? 'Ca chấm công' }}</h2>
         <p>{{ $current ? $current->work_date->format('d/m').' · '.$current->store->name : 'Chưa có ca được phân công.' }}</p>
-    </div><button class="button button-outline" type="button" disabled>Xem chấm công</button></section>
+    </div><a class="button button-outline" href="{{ route('attendance.index') }}">Xem chấm công</a></section>
 @endif
 
 @if($data['attendance_reconciliation'] || $data['attendance_missing_checkout'])
@@ -50,7 +50,7 @@
 
 <div class="dashboard-grid wide">
     <section class="card dashboard-panel">
-        <header><h2>{{ $management ? 'Lịch làm việc 7 ngày tới' : 'Ca làm của tôi' }}</h2><span class="panel-link">Mở lịch <x-icon name="arrow" /></span></header>
+        <header><h2>{{ $management ? 'Lịch làm việc 7 ngày tới' : 'Ca làm của tôi' }}</h2><a class="panel-link" href="{{ route('schedules.index') }}">Mở lịch <x-icon name="arrow" /></a></header>
         <div class="panel-body">
             @if($data['upcoming'])
                 <ul class="dashboard-list">
@@ -67,7 +67,7 @@
         </div>
     </section>
     <section class="card dashboard-panel">
-        <header><h2>Chấm công 7 ngày qua</h2><span class="panel-link">Xem chi tiết <x-icon name="arrow" /></span></header>
+        <header><h2>Chấm công 7 ngày qua</h2><a class="panel-link" href="{{ route('attendance.index') }}">Xem chi tiết <x-icon name="arrow" /></a></header>
         <div class="panel-body">
             <p class="muted"><strong>{{ $total }}</strong> ca hoàn tất · <strong>{{ $onTime }}</strong> vào đúng giờ</p>
             @if($total)

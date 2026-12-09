@@ -4,8 +4,10 @@ DirectoryIndex index.php
 RewriteEngine On
 
 RewriteRule ^(?:index\.php)?$ - [L]
-RewriteRule ^assets/(css/(?:app|dashboard|hrm)\.css|js/(?:theme|login|dashboard|hrm)\.js|images/login-bg\.jpg)$ laravel-app/public/assets/$1 [END]
+RewriteRule ^assets/(css/(?:app|dashboard|hrm|workforce)\.css|js/(?:theme|login|dashboard|hrm|workforce)\.js|images/login-bg\.jpg)$ laravel-app/public/assets/$1 [END]
 RewriteRule ^(?:login|logout|dashboard)/?$ index.php [END]
-RewriteRule ^(?:employees|stores|positions)(?:/(?:create|[0-9]+(?:/edit)?))?/?$ index.php [END]
+RewriteRule ^(?:employees|stores|positions|shifts|schedules)(?:/(?:create|[0-9]+(?:/edit)?))?/?$ index.php [END]
 RewriteRule ^profile(?:/password)?/?$ index.php [END]
+RewriteRule ^shifts/[0-9]+/(?:activate|deactivate)/?$ index.php [END]
+RewriteRule ^attendance(?:/[0-9]+(?:/(?:check-in|check-out|correction))?)?/?$ index.php [END]
 RewriteRule ^ - [F]

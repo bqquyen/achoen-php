@@ -1,6 +1,6 @@
 # A Choén HRM · Laravel và Blade
 
-Bản đồ án chạy tại **http://localhost/php-study/achoen-php/**. Laravel 12 render Blade với CSS và JavaScript tĩnh. Phần hiện tại gồm đăng nhập/đăng xuất, kiểm tra phiên và trạng thái tài khoản, Dashboard theo vai trò, thanh bên responsive, thanh trên, tìm trang và hai chế độ màu. Phase 3 đã mở Nhân viên, Cửa hàng, Chức vụ và Hồ sơ cá nhân. Các mục nghiệp vụ tiếp theo trên thanh bên sẽ mở theo phase đã duyệt.
+Bản đồ án chạy tại **http://localhost/php-study/achoen-php/**. Laravel 12 render Blade với CSS và JavaScript tĩnh. Phần hiện tại gồm đăng nhập/đăng xuất, kiểm tra phiên và trạng thái tài khoản, Dashboard theo vai trò, thanh bên responsive, thanh trên, tìm trang và hai chế độ màu. Phase 3 đã mở Nhân viên, Cửa hàng, Chức vụ và Hồ sơ cá nhân. Phase 4 đã mở Ca làm, Lịch làm việc và Chấm công. Các mục nghiệp vụ tiếp theo trên thanh bên sẽ mở theo phase đã duyệt.
 
 ## Chạy trên XAMPP
 
@@ -33,3 +33,11 @@ Mã Laravel và Next.js tham chiếu nằm ở `backend/` và `frontend/`. Tài 
 - Manager quản lý nhân viên thường trong cửa hàng của mình, xem cửa hàng được phân công và chức vụ. Thông tin đơn giá lương chỉ dành cho Admin.
 - Employee xem và cập nhật hồ sơ của mình, đổi mật khẩu và xem chi tiết nhân viên của chính mình.
 - Ảnh từ XAMPP: [Nhân viên](docs/screenshots/core-hrm-employees.png), [Hộp thoại thêm nhân viên](docs/screenshots/core-hrm-employee-modal.png), [Nhân viên mobile](docs/screenshots/core-hrm-employees-mobile.png), [Cửa hàng](docs/screenshots/core-hrm-stores.png), [Chức vụ chế độ tối](docs/screenshots/core-hrm-positions-dark.png), [Hồ sơ](docs/screenshots/core-hrm-profile-dark.png).
+
+## Phase 4 · Workforce Management
+
+- **Ca làm:** tìm kiếm, lọc theo cửa hàng và trạng thái, phân trang, CRUD, kích hoạt và vô hiệu hóa. Ca kết thúc trước giờ bắt đầu được hiển thị qua ngày hôm sau.
+- **Lịch làm việc:** xem theo tháng, tuần hoặc ngày. Admin phân công toàn hệ thống, Manager trong cửa hàng của mình và Employee xem lịch cá nhân. Hủy lịch giữ bản ghi để bảo toàn lịch sử. Scheduler kiểm tra phân công cùng ngày, ca chồng chéo qua đêm và nghỉ phép đã duyệt.
+- **Chấm công:** Employee chấm công theo giờ máy chủ và xem lịch sử cá nhân. Admin/Manager xem và điều chỉnh chấm công trong phạm vi quyền, có lý do và nhật ký. Thời gian hiển thị theo giờ Việt Nam, gồm thời lượng thực tế và cờ đi muộn/về sớm.
+- Nếu muốn thêm dữ liệu Workforce cho tài khoản demo local, chạy `/opt/lampp/bin/php laravel-app/artisan db:seed --class=WorkforceDemoSeeder`. Seeder bỏ qua những ngày đã có lịch.
+- Ảnh trên XAMPP: [Ca làm](docs/screenshots/workforce-shifts.png), [Lịch tháng](docs/screenshots/workforce-schedules-month.png), [Lịch tuần](docs/screenshots/workforce-schedules-week.png), [Phân công](docs/screenshots/workforce-schedule-assignment.png), [Chấm công tối](docs/screenshots/workforce-attendance-dark.png), [Chi tiết chấm công](docs/screenshots/workforce-attendance-review.png), [Chấm công cá nhân mobile](docs/screenshots/workforce-personal-mobile.png), [Biểu đồ Dashboard](docs/screenshots/workforce-dashboard-chart.png).

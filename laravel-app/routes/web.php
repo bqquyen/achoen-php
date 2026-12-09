@@ -1,6 +1,9 @@
 <?php
 
+use App\Http\Controllers\AttendanceController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\ShiftController;
+use App\Http\Controllers\WorkScheduleController;
 use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\PositionController;
 use App\Http\Controllers\ProfileController;
@@ -15,6 +18,15 @@ Route::middleware('guest')->group(function () {
 });
 Route::middleware(['auth', 'account.eligible'])->group(function () {
     Route::get('dashboard', DashboardController::class)->name('dashboard');
+    Route::resource('shifts', ShiftController::class);
+    Route::post('shifts/{shift}/activate', [ShiftController::class, 'activate'])->name('shifts.activate');
+    Route::post('shifts/{shift}/deactivate', [ShiftController::class, 'deactivate'])->name('shifts.deactivate');
+    Route::resource('schedules', WorkScheduleController::class)->parameters(['schedules' => 'schedule']);
+    Route::get('attendance', [AttendanceController::class, 'index'])->name('attendance.index');
+    Route::get('attendance/{schedule}', [AttendanceController::class, 'show'])->name('attendance.show');
+    Route::post('attendance/{schedule}/check-in', [AttendanceController::class, 'checkIn'])->name('attendance.check-in');
+    Route::post('attendance/{schedule}/check-out', [AttendanceController::class, 'checkOut'])->name('attendance.check-out');
+    Route::patch('attendance/{schedule}/correction', [AttendanceController::class, 'correct'])->name('attendance.correct');
     Route::resource('employees', EmployeeController::class);
     Route::resource('stores', StoreController::class);
     Route::resource('positions', PositionController::class);

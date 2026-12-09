@@ -1,6 +1,6 @@
 (() => {
     const recordDialog = document.getElementById('record-dialog');
-    const inlineEditor = document.getElementById('position-editor');
+    const inlineEditor = document.querySelector('#position-editor, [data-workforce-editor]');
     let recordTrigger;
     let listUrl;
 
@@ -38,6 +38,7 @@
                     recordDialog.replaceChildren(form);
                     recordDialog.showModal();
                 }
+                document.dispatchEvent(new CustomEvent('record:opened', {detail: form}));
             } catch {
                 location.assign(link.href);
             }
