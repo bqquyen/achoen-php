@@ -1,6 +1,6 @@
 # Kế hoạch chuyển A Choén HRM sang Laravel MVC và Blade
 
-**Trạng thái — đã triển khai đến Phase 4 Workforce Management trên XAMPP cục bộ (10/12/2026).** Bước cầu nối đã chuyển dữ liệu Phase 1 sang schema Laravel, giữ backup và các bảng cũ. Đã mở Nhân viên, Cửa hàng, Chức vụ và Hồ sơ cá nhân. Ca làm, Lịch làm việc và Chấm công đã được chuyển sang Blade. Các module nghiệp vụ còn lại chờ duyệt. Mọi tham chiếu mã nguồn trong tài liệu thuộc bản sao `achoen-php`.
+**Trạng thái — đã triển khai đến Phase 5 Requests & Payroll trên XAMPP cục bộ (10/12/2026).** Bước cầu nối đã chuyển dữ liệu Phase 1 sang schema Laravel, giữ backup và các bảng cũ. Đã mở Nhân viên, Cửa hàng, Chức vụ và Hồ sơ cá nhân. Ca làm, Lịch làm việc và Chấm công đã được chuyển sang Blade. Nghỉ phép, Đổi ca, Bảng lương và Báo cáo đã mở. Phase 6 Final Review chờ duyệt. Mọi tham chiếu mã nguồn trong tài liệu thuộc bản sao `achoen-php`.
 
 ## 1. Kiến trúc và tương thích XAMPP
 
@@ -58,9 +58,9 @@ Phase 1 PHP thuần và schema Laravel có khác biệt thực tế, ví dụ `u
 | Cầu nối Phase 1 → Laravel | Lockfile mới qua kiểm tra platform/audit; Apache chạy từ public; migrations và seed chạy trên MariaDB kiểm thử; ba vai trò đăng nhập/đăng xuất, sai vai trò bị chặn, CSRF và account eligibility hoạt động; login đạt đối chiếu UI. | 8–12 |
 | Phase 3 · Core HRM | Blade shell, sidebar, theme và CRUD Nhân viên/Cửa hàng/Chức vụ; filter và phân trang giữ query; Manager chỉ thao tác trong phạm vi và không nâng quyền tài khoản. | 10–15 |
 | Phase 4 · Lịch và chấm công (đã triển khai) | CRUD ca, phân lịch/personal agenda, ca qua đêm và check-in/out; các ca trùng và lần chấm công trùng bị chặn; có kiểm thử MariaDB. | 12–18 |
-| Nghỉ phép và đổi ca | Submit, withdraw, phản hồi và phê duyệt theo đúng quyền; lịch và trạng thái đổi cùng giao dịch; chặn dữ liệu đã thay đổi hoặc xung đột. | 10–16 |
-| Lương và báo cáo | Dashboard theo vai trò, đồ thị và tổng đối chiếu được, lương có ca tính tay đối chứng, Employee chỉ xem phiếu của mình đã chốt. | 12–18 |
-| Bàn giao XAMPP | Kiểm tra trên XAMPP sạch, diễn tập chuyển và hoàn tác dữ liệu Phase 1, xác nhận vận hành khi Node.js không chạy, nghiệm thu giao diện và viết hướng dẫn bảo vệ. | 8–12 |
+| Phase 5 · Nghỉ phép và đổi ca (đã triển khai) | Submit, withdraw, phản hồi và phê duyệt theo đúng quyền; lịch và trạng thái đổi cùng giao dịch; chặn dữ liệu đã thay đổi hoặc xung đột. | 10–16 |
+| Phase 5 · Lương và báo cáo (đã triển khai) | Dashboard theo vai trò, đồ thị và tổng đối chiếu được, lương có ca tính tay đối chứng, Employee chỉ xem phiếu của mình đã chốt. | 12–18 |
+| Phase 6 · Final Review | Kiểm tra trên XAMPP sạch, diễn tập chuyển và hoàn tác dữ liệu Phase 1, xác nhận vận hành khi Node.js không chạy, nghiệm thu giao diện và viết hướng dẫn bảo vệ. | 8–12 |
 
 ## 6. Rủi ro và điểm quyết định
 
@@ -80,4 +80,11 @@ Phase 1 PHP thuần và schema Laravel có khác biệt thực tế, ví dụ `u
 - Giữ schema hiện tại. Seeder local chỉ thêm lịch vào ngày trống của Employee demo, với dữ liệu chấm công đã hoàn tất để xem biểu đồ. Ảnh giao diện và cách seed được ghi ở [README](../README.md#phase-4--workforce-management).
 - Checkpoint Core HRM trước khi triển khai là `80ce4a3`.
 
-**Điểm dừng hiện tại.** Duyệt Phase 4 trước khi triển khai Phase 5.
+## 8. Kết quả Phase 5
+
+- Blade dùng lại `WorkforceRequests`, `WorkforceRequestPolicy`, `PayrollInputs`, `CompensationHistory` và quy tắc tính/chốt từ controller Laravel tham chiếu. Chấm công ca qua đêm được gắn với ngày phân ca. Xác nhận so khớp phiên bản và bản chụp nguồn, rồi phân bổ lượt chấm công trong cùng transaction.
+- Hoàn thiện nhật ký gửi và xử lý yêu cầu, tính/xác nhận/ghi thanh toán bảng lương và chuyển trạng thái kỳ. Phân quyền áp dụng trên từng route, truy vấn và giao dịch. Giữ khả năng in phiếu từ bản tham chiếu.
+- Schema hiện tại đủ dùng. Giữ kỳ mẫu lương theo giờ và dữ liệu yêu cầu, phân ca, chấm công của tài khoản demo. Xem [kịch bản và ảnh XAMPP](../README.md#phase-5--requests--payroll).
+- Checkpoint Phase 4 trước chuyển đổi là `8d5516b`.
+
+**Điểm dừng hiện tại.** Duyệt Phase 5 trước Phase 6 — Final Review.

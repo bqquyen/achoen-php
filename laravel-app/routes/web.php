@@ -2,6 +2,11 @@
 
 use App\Http\Controllers\AttendanceController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\LeaveRequestController;
+use App\Http\Controllers\ShiftExchangeRequestController;
+use App\Http\Controllers\PayrollController;
+use App\Http\Controllers\PayrollPeriodController;
+use App\Http\Controllers\ReportController;
 use App\Http\Controllers\ShiftController;
 use App\Http\Controllers\WorkScheduleController;
 use App\Http\Controllers\EmployeeController;
@@ -27,6 +32,23 @@ Route::middleware(['auth', 'account.eligible'])->group(function () {
     Route::post('attendance/{schedule}/check-in', [AttendanceController::class, 'checkIn'])->name('attendance.check-in');
     Route::post('attendance/{schedule}/check-out', [AttendanceController::class, 'checkOut'])->name('attendance.check-out');
     Route::patch('attendance/{schedule}/correction', [AttendanceController::class, 'correct'])->name('attendance.correct');
+    foreach (['leave-requests' => LeaveRequestController::class, 'exchange-requests' => ShiftExchangeRequestController::class] as $path => $controller) {
+        Route::get($path, [$controller, 'index'])->name($path.'.index');
+        Route::get($path.'/create', [$controller, 'create'])->name($path.'.create');
+        Route::post($path, [$controller, 'store'])->name($path.'.store');
+        Route::get($path.'/{record}', [$controller, 'show'])->whereNumber('record')->name($path.'.show');
+        Route::patch($path.'/{record}/decision', [$controller, 'decide'])->whereNumber('record')->name($path.'.decide');
+    }
+    Route::get('payroll', [PayrollController::class, 'index'])->name('payroll.index');
+    Route::post('payroll', [PayrollController::class, 'store'])->name('payroll.store');
+    Route::get('payroll/{payroll}', [PayrollController::class, 'show'])->whereNumber('payroll')->name('payroll.show');
+    Route::get('payroll/{payroll}/edit', [PayrollController::class, 'edit'])->whereNumber('payroll')->name('payroll.edit');
+    Route::patch('payroll/{payroll}', [PayrollController::class, 'update'])->whereNumber('payroll')->name('payroll.update');
+    Route::get('payroll-periods/create', [PayrollPeriodController::class, 'create'])->name('payroll-periods.create');
+    Route::post('payroll-periods', [PayrollPeriodController::class, 'store'])->name('payroll-periods.store');
+    Route::get('payroll-periods/{period}/calculate', [PayrollController::class, 'create'])->whereNumber('period')->name('payroll.create');
+    Route::patch('payroll-periods/{period}', [PayrollPeriodController::class, 'update'])->whereNumber('period')->name('payroll-periods.update');
+    Route::get('reports', [ReportController::class, 'stats'])->name('reports.index');
     Route::resource('employees', EmployeeController::class);
     Route::resource('stores', StoreController::class);
     Route::resource('positions', PositionController::class);

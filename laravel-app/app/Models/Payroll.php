@@ -103,6 +103,11 @@ class Payroll extends Model
         return $this->belongsTo(Employee::class)->withTrashed();
     }
 
+    public function store(): BelongsTo
+    {
+        return $this->belongsTo(Store::class)->withTrashed();
+    }
+
     public function details(): HasMany
     {
         return $this->hasMany(PayrollDetail::class);

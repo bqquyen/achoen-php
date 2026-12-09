@@ -89,8 +89,8 @@
         <header><h2>Yêu cầu gần đây</h2></header>
         <div class="panel-body">
             <div class="request-counts">
-                <span class="button button-outline">Nghỉ phép <span class="badge">{{ $data['leave_pending'] }}</span></span>
-                <span class="button button-outline">Đổi ca <span class="badge">{{ $data['exchange_pending'] }}</span></span>
+                <a class="button button-outline" href="{{ route('leave-requests.index') }}">Nghỉ phép <span class="badge">{{ $data['leave_pending'] }}</span></a>
+                <a class="button button-outline" href="{{ route('exchange-requests.index') }}">Đổi ca <span class="badge">{{ $data['exchange_pending'] }}</span></a>
             </div>
             @if($data['recent_requests']->isNotEmpty())
                 <ul class="dashboard-list">
@@ -107,9 +107,9 @@
     <section class="card dashboard-panel">
         @if($data['role'] === 'manager')
             <header><h2>Báo cáo vận hành</h2></header>
-            <div class="panel-body"><p class="muted">Xem ca làm, chấm công và nghỉ phép tại cửa hàng của bạn.</p><span class="panel-link">Mở báo cáo <x-icon name="arrow" /></span></div>
+            <div class="panel-body"><p class="muted">Xem ca làm, chấm công và nghỉ phép tại cửa hàng của bạn.</p><a class="panel-link" href="{{ route('reports.index') }}">Mở báo cáo <x-icon name="arrow" /></a></div>
         @else
-            <header><h2>{{ $management ? 'Kỳ lương gần nhất' : 'Bảng lương của tôi' }}</h2><span class="panel-link">Mở bảng lương <x-icon name="arrow" /></span></header>
+            <header><h2>{{ $management ? 'Kỳ lương gần nhất' : 'Bảng lương của tôi' }}</h2><a class="panel-link" href="{{ route('payroll.index') }}">Mở bảng lương <x-icon name="arrow" /></a></header>
             <div class="panel-body">
                 @if($period || $slip)
                     <div class="payroll-summary">@if($slip)<x-icon name="card" />@endif {{ ($period ?? $slip)['name'] }} <span class="badge">{{ $statuses[($period ?? $slip)['status']] }}</span></div>

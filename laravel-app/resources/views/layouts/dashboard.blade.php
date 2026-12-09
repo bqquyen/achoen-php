@@ -10,9 +10,9 @@
     $people = $employee ? [] : [
         ['Nhân viên','users','employees.index'], ['Cửa hàng','store','stores.index'], ['Chức vụ','case','positions.index'], ['Ca làm','clock','shifts.index'],
     ];
-    $work = [['Chấm công','check','attendance.index'], ['Nghỉ phép','leave',null], ['Đổi ca','swap',null]];
-    if (!$user->isManager()) $work[] = [$employee ? 'Phiếu lương của tôi' : 'Bảng lương','card',null];
-    if (!$employee) $work[] = ['Báo cáo','chart',null];
+    $work = [['Chấm công','check','attendance.index'], ['Nghỉ phép','leave','leave-requests.index'], ['Đổi ca','swap','exchange-requests.index']];
+    if (!$user->isManager()) $work[] = [$employee ? 'Phiếu lương của tôi' : 'Bảng lương','card','payroll.index'];
+    if (!$employee) $work[] = ['Báo cáo','chart','reports.index'];
     $work[] = ['Cài đặt','settings',null];
     $groups = [
         '' => [['Tổng quan','dashboard','dashboard']],

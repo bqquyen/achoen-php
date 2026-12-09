@@ -1,6 +1,6 @@
 # A Choén HRM · Laravel và Blade
 
-Bản đồ án chạy tại **http://localhost/php-study/achoen-php/**. Laravel 12 render Blade với CSS và JavaScript tĩnh. Phần hiện tại gồm đăng nhập/đăng xuất, kiểm tra phiên và trạng thái tài khoản, Dashboard theo vai trò, thanh bên responsive, thanh trên, tìm trang và hai chế độ màu. Phase 3 đã mở Nhân viên, Cửa hàng, Chức vụ và Hồ sơ cá nhân. Phase 4 đã mở Ca làm, Lịch làm việc và Chấm công. Các mục nghiệp vụ tiếp theo trên thanh bên sẽ mở theo phase đã duyệt.
+Bản đồ án chạy tại **http://localhost/php-study/achoen-php/**. Laravel 12 render Blade với CSS và JavaScript tĩnh. Phần hiện tại gồm đăng nhập/đăng xuất, kiểm tra phiên và trạng thái tài khoản, Dashboard theo vai trò, thanh bên responsive, thanh trên, tìm trang và hai chế độ màu. Phase 3 đã mở Nhân viên, Cửa hàng, Chức vụ và Hồ sơ cá nhân. Phase 4 đã mở Ca làm, Lịch làm việc và Chấm công. Phase 5 đã mở Nghỉ phép, Đổi ca, Bảng lương và Báo cáo. Các mục nghiệp vụ tiếp theo trên thanh bên sẽ mở theo phase đã duyệt.
 
 ## Chạy trên XAMPP
 
@@ -41,3 +41,19 @@ Mã Laravel và Next.js tham chiếu nằm ở `backend/` và `frontend/`. Tài 
 - **Chấm công:** Employee chấm công theo giờ máy chủ và xem lịch sử cá nhân. Admin/Manager xem và điều chỉnh chấm công trong phạm vi quyền, có lý do và nhật ký. Thời gian hiển thị theo giờ Việt Nam, gồm thời lượng thực tế và cờ đi muộn/về sớm.
 - Nếu muốn thêm dữ liệu Workforce cho tài khoản demo local, chạy `/opt/lampp/bin/php laravel-app/artisan db:seed --class=WorkforceDemoSeeder`. Seeder bỏ qua những ngày đã có lịch.
 - Ảnh trên XAMPP: [Ca làm](docs/screenshots/workforce-shifts.png), [Lịch tháng](docs/screenshots/workforce-schedules-month.png), [Lịch tuần](docs/screenshots/workforce-schedules-week.png), [Phân công](docs/screenshots/workforce-schedule-assignment.png), [Chấm công tối](docs/screenshots/workforce-attendance-dark.png), [Chi tiết chấm công](docs/screenshots/workforce-attendance-review.png), [Chấm công cá nhân mobile](docs/screenshots/workforce-personal-mobile.png), [Biểu đồ Dashboard](docs/screenshots/workforce-dashboard-chart.png).
+
+## Phase 5 · Requests & Payroll
+
+- **Nghỉ phép và đổi ca:** gửi, lọc và theo dõi yêu cầu. Người nhận xác nhận đổi ca trước khi quản lý duyệt. Hệ thống kiểm tra lại lịch khi duyệt và lưu lịch trước/sau cùng lý do xử lý.
+- **Lương:** Admin tạo kỳ, tính hoặc tính lại bản nháp, xác nhận, ghi nhận thanh toán, đóng và khóa kỳ. Bản tính theo giờ dựa trên giây chấm công hợp lệ và làm tròn VND một lần. Hỗ trợ lương tháng hoặc mức cố định đã xác minh. Kiểm tra bản chụp nguồn trước khi xác nhận và phân bổ mỗi lượt chấm công tối đa một lần. Employee xem và in phiếu đã công bố của mình. Manager xem báo cáo vận hành trong phạm vi cửa hàng, với số liệu lương giới hạn cho Admin.
+- **Thông báo và nhật ký:** phản hồi ngay sau thao tác và có lịch sử quyết định, tính lương và chuyển trạng thái. Bản tham chiếu hỗ trợ in phiếu lương, không có luồng xuất CSV hoặc hộp thư thông báo riêng để chuyển.
+
+### Demo trên XAMPP
+
+Dữ liệu demo của máy hiện tại đã được chuẩn bị. Trên bản cài local mới, có thể chạy `/opt/lampp/bin/php laravel-app/artisan db:seed --class=RequestsPayrollDemoSeeder`. Seeder chỉ thêm bản ghi mẫu và bỏ qua ngày đã có lịch.
+
+1. Mở Nghỉ phép bằng tài khoản Employee để xem yêu cầu **Demo Phase 5 · Nghỉ việc riêng**. Mở bằng Manager và duyệt để thấy ca liên quan chuyển sang đã hủy.
+2. Mở Đổi ca bằng tài khoản demo đồng nghiệp `colleague@achoen.test` / `Colleague123!` và đồng ý yêu cầu mẫu. Sau đó dùng Manager duyệt, đối chiếu hai ca trước và sau trên lịch.
+3. Admin mở kỳ **Demo Phase 5 · Lương theo giờ** cho **Ngô Minh Khoa (Demo)**. Ca đêm mẫu có 8 giờ hợp lệ, đơn giá 36.000 ₫/giờ, cho bản nháp **288.000 ₫** khi phụ cấp và khấu trừ đều bằng 0. Xác nhận, ghi nhận thanh toán, đóng rồi khóa kỳ để hoàn tất. Tài khoản đồng nghiệp có thể mở và in phiếu sau khi được xác nhận.
+
+Ảnh XAMPP: [Nghỉ phép](docs/screenshots/phase5-leave.png), [Duyệt nghỉ](docs/screenshots/phase5-leave-review.png), [Đổi ca](docs/screenshots/phase5-exchange.png), [Bảng lương](docs/screenshots/phase5-payroll.png), [Chi tiết lương](docs/screenshots/phase5-payroll-detail.png), [Phiếu lương mobile](docs/screenshots/phase5-payslip-mobile.png), [Báo cáo tối](docs/screenshots/phase5-reports-dark.png).

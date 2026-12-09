@@ -21,9 +21,9 @@ class WorkforceRequests
 {
     public function __construct(private SchedulingRules $rules, private WorkforceRequestPolicy $policy, private AttendanceClock $clock) {}
 
-    public function leave(User $user, array $data): LeaveRequest
+    public function leave(User $user, array $data, ?string $ip = null): LeaveRequest
     {
-        return DB::transaction(function () use ($user, $data) {
+        return DB::transaction(function () use ($user, $data, $ip) {
             [$actor] = $this->people($user, []);
             abort_unless($actor->isEmployee(), 403);
             $employee = $actor->employee;
@@ -38,12 +38,15 @@ class WorkforceRequests
                 $this->invalid('Đã có yêu cầu nghỉ phép trùng ngày.');
             }
 
-            return LeaveRequest::create([...$data, 'employee_id' => $employee->id, 'store_id' => $employee->store_id,
+            $record = LeaveRequest::create([...$data, 'employee_id' => $employee->id, 'store_id' => $employee->store_id,
                 'total_days' => (int) $start->diffInDays($end), 'status' => 'pending']);
+            $this->recordSubmission($record, $actor, $ip);
+
+            return $record;
         }, 5);
     }
 
-    public function exchange(User $user, array $data): ShiftExchangeRequest
+    public function exchange(User $user, array $data, ?string $ip = null): ShiftExchangeRequest
     {
         abort_unless($user->isEmployee(), 403);
         $employee = $user->employee;
@@ -51,7 +54,7 @@ class WorkforceRequests
         abort_unless((clone $visible)->whereKey($data['work_schedule_id'])->where('employee_id', $employee->id)->exists()
             && (clone $visible)->whereKey($data['target_schedule_id'])->exists(), 403, 'Không có quyền yêu cầu đổi hai lịch này.');
 
-        return DB::transaction(function () use ($user, $data) {
+        return DB::transaction(function () use ($user, $data, $ip) {
             $pair = $this->lockSchedules([$data['work_schedule_id'], $data['target_schedule_id']]);
             [$first, $second] = $pair;
             [$actor, $employees] = $this->people($user, [$first->employee_id, $second->employee_id]);
@@ -65,8 +68,20 @@ class WorkforceRequests
                 'schedule_history' => ['before' => $pair->map($this->snapshot(...))->all()],
             ]);
 
+            $this->recordSubmission($record, $actor, $ip);
+
             return $record;
         }, 5);
+    }
+
+    private function recordSubmission(LeaveRequest|ShiftExchangeRequest $record, User $actor, ?string $ip): void
+    {
+        AuditLog::create([
+            'user_id' => $actor->id, 'action' => $record->getTable().'.submitted',
+            'table_name' => $record->getTable(), 'record_id' => $record->id,
+            'new_values' => ['status' => 'pending', 'reason' => $record->reason],
+            'ip_address' => $ip,
+        ]);
     }
 
     public function decide(User $user, LeaveRequest|ShiftExchangeRequest $record, array $data, ?string $ip): LeaveRequest|ShiftExchangeRequest
