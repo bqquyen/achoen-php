@@ -37,9 +37,9 @@
                 <x-icon name="moon" class="moon-icon" /><x-icon name="sun" class="sun-icon" />
             </button>
             <details class="account-menu">
-                <summary class="button ghost" aria-label="Tài khoản"><span class="account-avatar"><x-icon name="user" /></span><span class="account-name">{{ $user->name }}</span><x-icon name="down" class="account-chevron" /></summary>
+                <summary class="button ghost" aria-label="Tài khoản"><span class="account-avatar"><x-icon name="user" /></span><span class="account-name">{{ $user->ten }}</span><x-icon name="down" class="account-chevron" /></summary>
                 <div class="account-popover">
-                    <p>{{ $user->name }}<small>{{ $user->email }}</small></p>
+                    <p>{{ $user->ten }}<small>{{ $user->email }}</small></p>
                     <a href="{{ route('profile.show') }}" class="button ghost"><x-icon name="user" /> Hồ sơ cá nhân</a>
                     <a href="{{ route('settings') }}" class="button ghost"><x-icon name="settings" /> Cài đặt giao diện</a>
                     <form method="post" action="{{ route('logout') }}">@csrf<button type="submit" class="button ghost">Đăng xuất</button></form>

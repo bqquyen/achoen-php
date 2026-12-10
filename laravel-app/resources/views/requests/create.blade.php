@@ -10,18 +10,18 @@
 @section('title', $title)
 @section('breadcrumb', $leave ? 'Nghỉ phép' : 'Đổi ca')
 @section('hrm')
-<section class="card record-card phase-stack" data-record-content>
+<section class="card record-card yeu-cau-luong-stack" data-record-content>
     <h1 id="record-title">{{ $title }}</h1>
     <p class="muted">{{ $leave ? 'Chọn ngày nghỉ và nhập lý do để gửi duyệt.' : 'Chọn ca của bạn và ca của đồng nghiệp cùng cửa hàng.' }}</p>
     @unless($leave)
-        <form action="{{ route($base.'.create') }}" method="get" class="phase-stack" data-source-picker>
+        <form action="{{ route($base.'.create') }}" method="get" class="yeu-cau-luong-stack" data-source-picker>
             <x-hrm-input name="source_schedule_id" label="Ca của bạn" :options="$personal->mapWithKeys(fn ($item) => [$item['id'] => $label($item)])" :value="$source?->id" placeholder="Chọn ca của bạn" required />
             <noscript><button class="button button-outline" type="submit">Tìm ca phù hợp</button></noscript>
         </form>
         @if($personal->isEmpty())<p class="muted">Bạn chưa có ca đủ điều kiện đổi.</p>@endif
     @endunless
     @if($leave || $source)
-        <form action="{{ route($base.'.store') }}" method="post" class="phase-stack">
+        <form action="{{ route($base.'.store') }}" method="post" class="yeu-cau-luong-stack">
             @csrf
             @if($leave)
                 <x-hrm-input name="leave_type" label="Loại nghỉ" :options="Display::LEAVE" required />

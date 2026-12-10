@@ -3,7 +3,7 @@
 @php
     $title = $personal ? 'Chấm công cá nhân' : 'Quản lý chấm công';
     $local = $now->setTimezone(config('attendance.timezone'));
-    $records = $rows->getCollection()->map(fn ($schedule) => (new \App\Http\Resources\AttendanceResource($schedule, $now))->resolve(request()));
+    $records = $rows->getCollection()->map(fn ($schedule) => (new \App\Http\Resources\TaiNguyenChamCong($schedule, $now))->resolve(request()));
 @endphp
 @section('title', $title)
 @section('breadcrumb', 'Chấm công')

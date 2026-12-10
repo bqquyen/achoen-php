@@ -8,7 +8,7 @@
 <x-hrm-errors />
 <x-hrm-filters :action="route('shifts.index')" placeholder="Tìm ca làm">
     <select name="store_id" aria-label="Cửa hàng"><option value="">Tất cả cửa hàng</option>
-        @foreach($stores as $store)<option value="{{ $store->id }}" @selected(request('store_id') == $store->id)>{{ $store->name }}</option>@endforeach
+        @foreach($stores as $store)<option value="{{ $store->id }}" @selected(request('store_id') == $store->id)>{{ $store->ten }}</option>@endforeach
     </select>
     <select name="status" aria-label="Trạng thái"><option value="">Tất cả trạng thái</option>
         <option value="active" @selected(request('status') === 'active')>Hoạt động</option>
@@ -19,18 +19,18 @@
     <thead><tr><th>Ca làm</th><th>Cửa hàng</th><th>Giờ làm</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
     <tbody>
         @forelse($rows as $shift)
-            <tr><td><a class="row-link" href="{{ route('shifts.show', $shift) }}">{{ $shift->name }} · {{ $shift->code }}</a></td>
-                <td>{{ $shift->store?->name }}</td>
-                <td class="wf-nowrap">{{ substr($shift->start_time, 0, 5) }} – {{ substr($shift->end_time, 0, 5) }}{{ $shift->end_time < $shift->start_time ? ' (+1 ngày)' : '' }}</td>
-                <td><x-hrm-status :active="$shift->is_active" active-label="Hoạt động" inactive-label="Ngừng hoạt động" /></td>
+            <tr><td><a class="row-link" href="{{ route('shifts.show', $shift) }}">{{ $shift->ten }} · {{ $shift->ma }}</a></td>
+                <td>{{ $shift->store?->ten }}</td>
+                <td class="wf-nowrap">{{ substr($shift->gio_bat_dau, 0, 5) }} – {{ substr($shift->gio_ket_thuc, 0, 5) }}{{ $shift->gio_ket_thuc < $shift->gio_bat_dau ? ' (+1 ngày)' : '' }}</td>
+                <td><x-hrm-status :active="$shift->dang_hoat_dong" active-label="Hoạt động" inactive-label="Ngừng hoạt động" /></td>
                 <td><div class="hrm-actions left">
                     @can('update', $shift)
                         <a class="button button-small button-outline" href="{{ route('shifts.edit', $shift) }}" data-record-inline>Sửa</a>
-                        <form action="{{ route($shift->is_active ? 'shifts.deactivate' : 'shifts.activate', $shift) }}" method="post">
-                            @csrf <button class="button button-small button-outline" type="submit">{{ $shift->is_active ? 'Vô hiệu hóa' : 'Kích hoạt' }}</button>
+                        <form action="{{ route($shift->dang_hoat_dong ? 'shifts.deactivate' : 'shifts.activate', $shift) }}" method="post">
+                            @csrf <button class="button button-small button-outline" type="submit">{{ $shift->dang_hoat_dong ? 'Vô hiệu hóa' : 'Kích hoạt' }}</button>
                         </form>
                     @endcan
-                    @can('delete', $shift)<x-hrm-delete :action="route('shifts.destroy', $shift)" :label="$shift->name" />@endcan
+                    @can('delete', $shift)<x-hrm-delete :action="route('shifts.destroy', $shift)" :label="$shift->ten" />@endcan
                 </div></td>
             </tr>
         @empty

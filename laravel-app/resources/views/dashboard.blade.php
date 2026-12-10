@@ -39,8 +39,8 @@
     </section>
 @else
     <section class="card current-shift"><span><x-icon name="clock" /></span><div>
-        <h2>{{ $current?->shift?->name ?? 'Ca chấm công' }}</h2>
-        <p>{{ $current ? $current->work_date->format('d/m').' · '.$current->store->name : 'Chưa có ca được phân công.' }}</p>
+        <h2>{{ $current?->shift?->ten ?? 'Ca chấm công' }}</h2>
+        <p>{{ $current ? $current->ngay_lam_viec->format('d/m').' · '.$current->store->ten : 'Chưa có ca được phân công.' }}</p>
     </div><a class="button button-outline" href="{{ route('attendance.index') }}">Xem chấm công</a></section>
 @endif
 

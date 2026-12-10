@@ -2,13 +2,13 @@
 
 namespace App\Http\Requests\Workforce;
 
-use App\Policies\AttendancePolicy;
+use App\Policies\ChinhSachChamCong;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Validator;
 
 class AttendanceCorrectionRequest extends FormRequest
 {
-    public function authorize(AttendancePolicy $policy): bool
+    public function authorize(ChinhSachChamCong $policy): bool
     {
         return $policy->correct($this->user(), $this->route('schedule'));
     }

@@ -14,7 +14,7 @@
         <input type="hidden" name="view" value="{{ $mode }}">
         <x-hrm-input name="store_id" label="Cửa hàng" :options="$stores->pluck('name', 'id')" :value="request('store_id')" placeholder="Tất cả cửa hàng" />
         <x-hrm-input name="search" label="Nhân viên" :value="request('search')" placeholder="Tìm nhân viên" maxlength="100" />
-        <x-hrm-input name="employee_id" label="Lọc theo nhân viên" :options="$employees->mapWithKeys(fn ($employee) => [$employee->id => $employee->user?->name ?? $employee->employee_code])" :value="request('employee_id')" placeholder="Tất cả nhân viên" />
+        <x-hrm-input name="employee_id" label="Lọc theo nhân viên" :options="$employees->mapWithKeys(fn ($employee) => [$employee->id => $employee->user?->ten ?? $employee->ma_nhan_vien])" :value="request('employee_id')" placeholder="Tất cả nhân viên" />
         <button class="button button-outline" type="submit">Lọc</button>
     </form>
     <div class="workforce-add"><a class="button button-primary" href="{{ route('schedules.create', ['date' => $date->toDateString(), 'store_id' => request('store_id')]) }}" data-record-inline>Phân công ca</a></div>

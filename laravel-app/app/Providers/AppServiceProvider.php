@@ -2,16 +2,20 @@
 
 namespace App\Providers;
 
-use App\Models\Employee;
-use App\Models\Position;
-use App\Models\Shift;
-use App\Models\Store;
-use App\Models\User;
-use App\Policies\EmployeePolicy;
-use App\Policies\PositionPolicy;
-use App\Policies\ShiftPolicy;
-use App\Policies\StorePolicy;
-use App\Policies\WorkSchedulePolicy;
+use App\Models\ChamCong;
+use App\Models\BangLuong;
+use App\Models\LichLamViec;
+use App\Models\NhanVien;
+use App\Models\ChucVu;
+use App\Models\CaLamViec;
+use App\Models\CuaHang;
+use App\Policies\ChinhSachBangLuong;
+use App\Policies\ChinhSachChamCong;
+use App\Policies\ChinhSachNhanVien;
+use App\Policies\ChinhSachChucVu;
+use App\Policies\ChinhSachCaLamViec;
+use App\Policies\ChinhSachCuaHang;
+use App\Policies\ChinhSachLichLamViec;
 use Illuminate\Contracts\Auth\Access\Gate;
 use Illuminate\Support\ServiceProvider;
 
@@ -28,42 +32,50 @@ class AppServiceProvider extends ServiceProvider
     {
         $gate = $this->app->make(Gate::class);
 
-        // Employee policies
-        $gate->define('viewAny-employee', [EmployeePolicy::class, 'viewAny']);
-        $gate->define('view-employee', [EmployeePolicy::class, 'view']);
-        $gate->define('create-employee', [EmployeePolicy::class, 'create']);
-        $gate->define('update-employee', [EmployeePolicy::class, 'update']);
-        $gate->define('delete-employee', [EmployeePolicy::class, 'delete']);
-        $gate->define('restore-employee', [EmployeePolicy::class, 'restore']);
+        $gate->policy(NhanVien::class, ChinhSachNhanVien::class);
+        $gate->policy(CuaHang::class, ChinhSachCuaHang::class);
+        $gate->policy(ChucVu::class, ChinhSachChucVu::class);
+        $gate->policy(CaLamViec::class, ChinhSachCaLamViec::class);
+        $gate->policy(LichLamViec::class, ChinhSachLichLamViec::class);
+        $gate->policy(ChamCong::class, ChinhSachChamCong::class);
+        $gate->policy(BangLuong::class, ChinhSachBangLuong::class);
 
-        // Store policies
-        $gate->define('viewAny-store', [StorePolicy::class, 'viewAny']);
-        $gate->define('view-store', [StorePolicy::class, 'view']);
-        $gate->define('create-store', [StorePolicy::class, 'create']);
-        $gate->define('update-store', [StorePolicy::class, 'update']);
-        $gate->define('delete-store', [StorePolicy::class, 'delete']);
-        $gate->define('restore-store', [StorePolicy::class, 'restore']);
+        // NhanVien policies
+        $gate->define('viewAny-employee', [ChinhSachNhanVien::class, 'viewAny']);
+        $gate->define('view-employee', [ChinhSachNhanVien::class, 'view']);
+        $gate->define('create-employee', [ChinhSachNhanVien::class, 'create']);
+        $gate->define('update-employee', [ChinhSachNhanVien::class, 'update']);
+        $gate->define('delete-employee', [ChinhSachNhanVien::class, 'delete']);
+        $gate->define('restore-employee', [ChinhSachNhanVien::class, 'restore']);
 
-        // Position policies
-        $gate->define('viewAny-position', [PositionPolicy::class, 'viewAny']);
-        $gate->define('view-position', [PositionPolicy::class, 'view']);
-        $gate->define('create-position', [PositionPolicy::class, 'create']);
-        $gate->define('update-position', [PositionPolicy::class, 'update']);
-        $gate->define('delete-position', [PositionPolicy::class, 'delete']);
-        $gate->define('restore-position', [PositionPolicy::class, 'restore']);
+        // CuaHang policies
+        $gate->define('viewAny-store', [ChinhSachCuaHang::class, 'viewAny']);
+        $gate->define('view-store', [ChinhSachCuaHang::class, 'view']);
+        $gate->define('create-store', [ChinhSachCuaHang::class, 'create']);
+        $gate->define('update-store', [ChinhSachCuaHang::class, 'update']);
+        $gate->define('delete-store', [ChinhSachCuaHang::class, 'delete']);
+        $gate->define('restore-store', [ChinhSachCuaHang::class, 'restore']);
 
-        // Shift policies
-        $gate->define('viewAny-shift', [ShiftPolicy::class, 'viewAny']);
-        $gate->define('view-shift', [ShiftPolicy::class, 'view']);
-        $gate->define('create-shift', [ShiftPolicy::class, 'create']);
-        $gate->define('update-shift', [ShiftPolicy::class, 'update']);
-        $gate->define('delete-shift', [ShiftPolicy::class, 'delete']);
+        // ChucVu policies
+        $gate->define('viewAny-position', [ChinhSachChucVu::class, 'viewAny']);
+        $gate->define('view-position', [ChinhSachChucVu::class, 'view']);
+        $gate->define('create-position', [ChinhSachChucVu::class, 'create']);
+        $gate->define('update-position', [ChinhSachChucVu::class, 'update']);
+        $gate->define('delete-position', [ChinhSachChucVu::class, 'delete']);
+        $gate->define('restore-position', [ChinhSachChucVu::class, 'restore']);
+
+        // CaLamViec policies
+        $gate->define('viewAny-shift', [ChinhSachCaLamViec::class, 'viewAny']);
+        $gate->define('view-shift', [ChinhSachCaLamViec::class, 'view']);
+        $gate->define('create-shift', [ChinhSachCaLamViec::class, 'create']);
+        $gate->define('update-shift', [ChinhSachCaLamViec::class, 'update']);
+        $gate->define('delete-shift', [ChinhSachCaLamViec::class, 'delete']);
 
         // Work Schedule policies
-        $gate->define('viewAny-schedule', [WorkSchedulePolicy::class, 'viewAny']);
-        $gate->define('view-schedule', [WorkSchedulePolicy::class, 'view']);
-        $gate->define('create-schedule', [WorkSchedulePolicy::class, 'create']);
-        $gate->define('update-schedule', [WorkSchedulePolicy::class, 'update']);
-        $gate->define('delete-schedule', [WorkSchedulePolicy::class, 'delete']);
+        $gate->define('viewAny-schedule', [ChinhSachLichLamViec::class, 'viewAny']);
+        $gate->define('view-schedule', [ChinhSachLichLamViec::class, 'view']);
+        $gate->define('create-schedule', [ChinhSachLichLamViec::class, 'create']);
+        $gate->define('update-schedule', [ChinhSachLichLamViec::class, 'update']);
+        $gate->define('delete-schedule', [ChinhSachLichLamViec::class, 'delete']);
     }
 }

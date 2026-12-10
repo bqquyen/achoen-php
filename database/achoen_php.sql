@@ -1,4 +1,4 @@
--- A Choén HRM · dữ liệu demo tổng hợp. Chọn database achoen_php trống trước khi import.
+-- A Choén HRM · dữ liệu mẫu tổng hợp. Chọn database achoen_php trống trước khi import.
 
 /*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
 /*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
@@ -12,65 +12,65 @@
 /*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `attendances` (
+CREATE TABLE `cham_cong` (
   `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
-  `employee_id` bigint(20) unsigned NOT NULL,
-  `work_schedule_id` bigint(20) unsigned DEFAULT NULL,
-  `shift_id` bigint(20) unsigned DEFAULT NULL,
-  `check_in_at` datetime DEFAULT NULL,
-  `check_out_at` datetime DEFAULT NULL,
-  `late_minutes` int(10) unsigned NOT NULL DEFAULT 0,
-  `early_leave_minutes` int(10) unsigned NOT NULL DEFAULT 0,
-  `overtime_minutes` int(10) unsigned NOT NULL DEFAULT 0,
-  `status` varchar(255) NOT NULL DEFAULT 'present',
-  `notes` text DEFAULT NULL,
+  `nhan_vien_id` bigint(20) unsigned NOT NULL,
+  `lich_lam_viec_id` bigint(20) unsigned DEFAULT NULL,
+  `ca_lam_viec_id` bigint(20) unsigned DEFAULT NULL,
+  `thoi_diem_vao` datetime DEFAULT NULL,
+  `thoi_diem_ra` datetime DEFAULT NULL,
+  `so_phut_di_muon` int(10) unsigned NOT NULL DEFAULT 0,
+  `so_phut_ve_som` int(10) unsigned NOT NULL DEFAULT 0,
+  `so_phut_tang_ca` int(10) unsigned NOT NULL DEFAULT 0,
+  `trang_thai` varchar(255) NOT NULL DEFAULT 'present',
+  `ghi_chu` text DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
-  `scheduled_start_at` datetime DEFAULT NULL,
-  `scheduled_end_at` datetime DEFAULT NULL,
-  `scheduled_break_minutes` smallint(5) unsigned DEFAULT NULL,
-  `actual_work_seconds` int(10) unsigned DEFAULT NULL,
-  `revision` int(10) unsigned NOT NULL DEFAULT 0,
+  `bat_dau_du_kien` datetime DEFAULT NULL,
+  `ket_thuc_du_kien` datetime DEFAULT NULL,
+  `so_phut_nghi_du_kien` smallint(5) unsigned DEFAULT NULL,
+  `so_giay_lam_thuc_te` int(10) unsigned DEFAULT NULL,
+  `phien_ban` int(10) unsigned NOT NULL DEFAULT 0,
   PRIMARY KEY (`id`),
-  UNIQUE KEY `attendances_work_schedule_id_unique` (`work_schedule_id`),
-  KEY `attendances_shift_id_foreign` (`shift_id`),
-  KEY `attendances_employee_id_work_schedule_id_shift_id_index` (`employee_id`,`work_schedule_id`,`shift_id`),
-  KEY `attendance_employee_interval_index` (`employee_id`,`check_out_at`,`check_in_at`),
-  CONSTRAINT `attendances_employee_id_foreign` FOREIGN KEY (`employee_id`) REFERENCES `employees` (`id`) ON DELETE CASCADE,
-  CONSTRAINT `attendances_shift_id_foreign` FOREIGN KEY (`shift_id`) REFERENCES `shifts` (`id`) ON DELETE SET NULL,
-  CONSTRAINT `attendances_work_schedule_id_foreign` FOREIGN KEY (`work_schedule_id`) REFERENCES `work_schedules` (`id`) ON DELETE SET NULL
+  UNIQUE KEY `attendances_work_schedule_id_unique` (`lich_lam_viec_id`),
+  KEY `attendances_shift_id_foreign` (`ca_lam_viec_id`),
+  KEY `attendances_employee_id_work_schedule_id_shift_id_index` (`nhan_vien_id`,`lich_lam_viec_id`,`ca_lam_viec_id`),
+  KEY `attendance_employee_interval_index` (`nhan_vien_id`,`thoi_diem_ra`,`thoi_diem_vao`),
+  CONSTRAINT `attendances_employee_id_foreign` FOREIGN KEY (`nhan_vien_id`) REFERENCES `nhan_vien` (`id`) ON DELETE CASCADE,
+  CONSTRAINT `attendances_shift_id_foreign` FOREIGN KEY (`ca_lam_viec_id`) REFERENCES `ca_lam_viec` (`id`) ON DELETE SET NULL,
+  CONSTRAINT `attendances_work_schedule_id_foreign` FOREIGN KEY (`lich_lam_viec_id`) REFERENCES `lich_lam_viec` (`id`) ON DELETE SET NULL
 ) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
-LOCK TABLES `attendances` WRITE;
-/*!40000 ALTER TABLE `attendances` DISABLE KEYS */;
-INSERT INTO `attendances` VALUES (1,2,1,1,'2026-12-05 07:00:00','2026-12-05 13:00:00',0,0,0,'completed',NULL,'2026-12-09 14:45:23','2026-12-09 14:45:23','2026-12-05 07:00:00','2026-12-05 13:00:00',30,21600,1),(2,2,2,2,'2026-12-07 15:08:00','2026-12-07 23:25:00',8,5,0,'completed',NULL,'2026-12-09 14:45:23','2026-12-09 14:45:23','2026-12-07 15:00:00','2026-12-07 23:30:00',30,29820,1),(3,2,3,1,'2026-12-09 07:00:00','2026-12-09 13:00:00',0,0,0,'completed',NULL,'2026-12-09 14:45:23','2026-12-09 14:45:23','2026-12-09 07:00:00','2026-12-09 13:00:00',30,21600,1),(4,3,6,4,'2026-12-08 15:00:00','2026-12-08 23:00:00',0,0,0,'completed',NULL,'2026-12-09 14:45:23','2026-12-09 14:45:23','2026-12-08 15:00:00','2026-12-08 23:00:00',30,28800,1);
-/*!40000 ALTER TABLE `attendances` ENABLE KEYS */;
+LOCK TABLES `cham_cong` WRITE;
+/*!40000 ALTER TABLE `cham_cong` DISABLE KEYS */;
+INSERT INTO `cham_cong` VALUES (1,2,1,1,'2026-12-05 07:00:00','2026-12-05 13:00:00',0,0,0,'completed',NULL,'2026-12-09 14:45:23','2026-12-09 14:45:23','2026-12-05 07:00:00','2026-12-05 13:00:00',30,21600,1),(2,2,2,2,'2026-12-07 15:08:00','2026-12-07 23:25:00',8,5,0,'completed',NULL,'2026-12-09 14:45:23','2026-12-09 14:45:23','2026-12-07 15:00:00','2026-12-07 23:30:00',30,29820,1),(3,2,3,1,'2026-12-09 07:00:00','2026-12-09 13:00:00',0,0,0,'completed',NULL,'2026-12-09 14:45:23','2026-12-09 14:45:23','2026-12-09 07:00:00','2026-12-09 13:00:00',30,21600,1),(4,3,6,4,'2026-12-08 15:00:00','2026-12-08 23:00:00',0,0,0,'completed',NULL,'2026-12-09 14:45:23','2026-12-09 14:45:23','2026-12-08 15:00:00','2026-12-08 23:00:00',30,28800,1);
+/*!40000 ALTER TABLE `cham_cong` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `audit_logs` (
+CREATE TABLE `nhat_ky_hoat_dong` (
   `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
-  `user_id` bigint(20) unsigned DEFAULT NULL,
-  `action` varchar(255) NOT NULL,
-  `table_name` varchar(255) NOT NULL,
-  `record_id` bigint(20) unsigned DEFAULT NULL,
-  `old_values` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`old_values`)),
-  `new_values` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`new_values`)),
-  `ip_address` varchar(45) DEFAULT NULL,
+  `tai_khoan_id` bigint(20) unsigned DEFAULT NULL,
+  `hanh_dong` varchar(255) NOT NULL,
+  `ten_bang` varchar(255) NOT NULL,
+  `ban_ghi_id` bigint(20) unsigned DEFAULT NULL,
+  `gia_tri_cu` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`gia_tri_cu`)),
+  `gia_tri_moi` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`gia_tri_moi`)),
+  `dia_chi_ip` varchar(45) DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`),
-  KEY `audit_logs_user_id_created_at_table_name_index` (`user_id`,`created_at`,`table_name`),
-  KEY `audit_compensation_history` (`table_name`,`record_id`,`action`,`created_at`),
-  CONSTRAINT `audit_logs_user_id_foreign` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE SET NULL
+  KEY `audit_logs_user_id_created_at_table_name_index` (`tai_khoan_id`,`created_at`,`ten_bang`),
+  KEY `audit_compensation_history` (`ten_bang`,`ban_ghi_id`,`hanh_dong`,`created_at`),
+  CONSTRAINT `audit_logs_user_id_foreign` FOREIGN KEY (`tai_khoan_id`) REFERENCES `tai_khoan` (`id`) ON DELETE SET NULL
 ) ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
-LOCK TABLES `audit_logs` WRITE;
-/*!40000 ALTER TABLE `audit_logs` DISABLE KEYS */;
-INSERT INTO `audit_logs` VALUES (1,1,'attendance.corrected','attendances',1,'{\"schedule_id\":1,\"store_id\":1,\"schedule_status\":\"scheduled\",\"check_in_time\":null,\"check_out_time\":null,\"record\":null}','{\"schedule_id\":1,\"store_id\":1,\"schedule_status\":\"completed\",\"check_in_time\":\"14:00:00\",\"check_out_time\":\"20:00:00\",\"record\":{\"check_in_at\":\"2026-12-05T07:00:00.000000Z\",\"check_out_at\":\"2026-12-05T13:00:00.000000Z\",\"status\":\"completed\",\"late_minutes\":0,\"early_leave_minutes\":0,\"actual_work_seconds\":21600,\"scheduled_start_at\":\"2026-12-05T07:00:00.000000Z\",\"scheduled_end_at\":\"2026-12-05T13:00:00.000000Z\",\"scheduled_break_minutes\":30,\"revision\":1},\"reason\":\"D\\u1eef li\\u1ec7u demo Workforce\"}',NULL,'2026-12-09 14:45:23','2026-12-09 14:45:23'),(2,1,'attendance.corrected','attendances',2,'{\"schedule_id\":2,\"store_id\":1,\"schedule_status\":\"scheduled\",\"check_in_time\":null,\"check_out_time\":null,\"record\":null}','{\"schedule_id\":2,\"store_id\":1,\"schedule_status\":\"completed\",\"check_in_time\":\"22:08:00\",\"check_out_time\":\"06:25:00\",\"record\":{\"check_in_at\":\"2026-12-07T15:08:00.000000Z\",\"check_out_at\":\"2026-12-07T23:25:00.000000Z\",\"status\":\"completed\",\"late_minutes\":8,\"early_leave_minutes\":5,\"actual_work_seconds\":29820,\"scheduled_start_at\":\"2026-12-07T15:00:00.000000Z\",\"scheduled_end_at\":\"2026-12-07T23:30:00.000000Z\",\"scheduled_break_minutes\":30,\"revision\":1},\"reason\":\"D\\u1eef li\\u1ec7u demo Workforce\"}',NULL,'2026-12-09 14:45:23','2026-12-09 14:45:23'),(3,1,'attendance.corrected','attendances',3,'{\"schedule_id\":3,\"store_id\":1,\"schedule_status\":\"scheduled\",\"check_in_time\":null,\"check_out_time\":null,\"record\":null}','{\"schedule_id\":3,\"store_id\":1,\"schedule_status\":\"completed\",\"check_in_time\":\"14:00:00\",\"check_out_time\":\"20:00:00\",\"record\":{\"check_in_at\":\"2026-12-09T07:00:00.000000Z\",\"check_out_at\":\"2026-12-09T13:00:00.000000Z\",\"status\":\"completed\",\"late_minutes\":0,\"early_leave_minutes\":0,\"actual_work_seconds\":21600,\"scheduled_start_at\":\"2026-12-09T07:00:00.000000Z\",\"scheduled_end_at\":\"2026-12-09T13:00:00.000000Z\",\"scheduled_break_minutes\":30,\"revision\":1},\"reason\":\"D\\u1eef li\\u1ec7u demo Workforce\"}',NULL,'2026-12-09 14:45:23','2026-12-09 14:45:23'),(4,1,'compensation.observed','positions',3,NULL,'{\"base_salary\":\"0\",\"hourly_rate\":\"36000\"}',NULL,'2026-12-04 10:00:00','2026-12-04 10:00:00'),(5,1,'compensation.observed','employees',3,NULL,'{\"position_id\":3,\"pay_basis\":\"hourly\",\"hire_date\":\"2026-10-26\",\"active\":true,\"deleted_at\":null}',NULL,'2026-12-04 10:00:00','2026-12-04 10:00:00'),(6,1,'attendance.corrected','attendances',4,'{\"schedule_id\":6,\"store_id\":1,\"schedule_status\":\"scheduled\",\"check_in_time\":null,\"check_out_time\":null,\"record\":null}','{\"schedule_id\":6,\"store_id\":1,\"schedule_status\":\"completed\",\"check_in_time\":\"22:00:00\",\"check_out_time\":\"06:00:00\",\"record\":{\"check_in_at\":\"2026-12-08T15:00:00.000000Z\",\"check_out_at\":\"2026-12-08T23:00:00.000000Z\",\"status\":\"completed\",\"late_minutes\":0,\"early_leave_minutes\":0,\"actual_work_seconds\":28800,\"scheduled_start_at\":\"2026-12-08T15:00:00.000000Z\",\"scheduled_end_at\":\"2026-12-08T23:00:00.000000Z\",\"scheduled_break_minutes\":30,\"revision\":1},\"reason\":\"D\\u1eef li\\u1ec7u ch\\u1ea5m c\\u00f4ng demo Phase 5\"}',NULL,'2026-12-09 14:45:23','2026-12-09 14:45:23'),(7,3,'leave_requests.submitted','leave_requests',1,NULL,'{\"status\":\"pending\",\"reason\":\"Demo Phase 5 \\u00b7 Ngh\\u1ec9 vi\\u1ec7c ri\\u00eang\"}',NULL,'2026-12-09 14:45:23','2026-12-09 14:45:23'),(8,3,'shift_exchange_requests.submitted','shift_exchange_requests',1,NULL,'{\"status\":\"pending\",\"reason\":\"Demo Phase 5 \\u00b7 \\u0110\\u1ed5i ca v\\u1edbi \\u0111\\u1ed3ng nghi\\u1ec7p\"}',NULL,'2026-12-09 14:45:23','2026-12-09 14:45:23'),(9,1,'payrolls.calculated','payrolls',1,NULL,'{\"employee_id\":3,\"store_id\":1,\"actual_work_seconds\":28800,\"pay_basis\":\"hourly\",\"hourly_rate\":\"36000\",\"base_salary\":\"288000\",\"overtime_pay\":0,\"allowances\":\"0\",\"deductions\":\"0\",\"total_salary\":\"288000\",\"source_hash\":\"85bfb169bfe552dac3792076bce40b3e2b80df6508f88772b5ceef6342b19691\",\"calculation_inputs\":\"{\\\"version\\\":3,\\\"start_date\\\":\\\"2026-12-06\\\",\\\"end_date\\\":\\\"2026-12-08\\\",\\\"employee_id\\\":3,\\\"employee_code\\\":\\\"P5-DEMO-NV\\\",\\\"employee_name\\\":\\\"Ng\\\\u00f4 Minh Khoa (Demo)\\\",\\\"store_id\\\":1,\\\"store_name\\\":\\\"A Cho\\\\u00e9n B\\\\u1ebfn S\\\\u00f4ng\\\",\\\"position_id\\\":3,\\\"hire_date\\\":\\\"2026-10-26\\\",\\\"employment_active\\\":true,\\\"deleted_at\\\":null,\\\"basis\\\":\\\"hourly\\\",\\\"current_position_rate\\\":\\\"36000\\\",\\\"attendance\\\":[{\\\"id\\\":4,\\\"revision\\\":1,\\\"schedule_id\\\":6,\\\"work_date\\\":\\\"2026-12-08\\\",\\\"store_id\\\":1,\\\"shift_id\\\":4,\\\"scheduled_shift_id\\\":4,\\\"scheduled_employee_id\\\":3,\\\"schedule_status\\\":null,\\\"check_in_at\\\":\\\"2026-12-08T15:00:00+00:00\\\",\\\"check_out_at\\\":\\\"2026-12-08T23:00:00+00:00\\\",\\\"overtime_minutes\\\":0,\\\"seconds\\\":28800}],\\\"approved_leave\\\":[],\\\"issues\\\":[],\\\"seconds\\\":28800,\\\"schedules\\\":[{\\\"id\\\":6,\\\"version\\\":1,\\\"date\\\":\\\"2026-12-08\\\",\\\"status\\\":\\\"completed\\\",\\\"shift_id\\\":4,\\\"store_id\\\":1,\\\"starts_at\\\":\\\"2026-12-08T15:00:00+00:00\\\",\\\"ends_at\\\":\\\"2026-12-08T23:00:00+00:00\\\"}],\\\"period_ends_at\\\":\\\"2026-12-08T17:00:00+00:00\\\",\\\"unfinished_until\\\":\\\"2026-12-08T23:00:00+00:00\\\",\\\"compensation_history\\\":{\\\"employment\\\":{\\\"opening\\\":{\\\"id\\\":5,\\\"effective_at\\\":\\\"2026-12-04T17:00:00+00:00\\\",\\\"actor_id\\\":1,\\\"prior\\\":null,\\\"values\\\":{\\\"position_id\\\":3,\\\"pay_basis\\\":\\\"hourly\\\",\\\"hire_date\\\":\\\"2026-10-26\\\",\\\"active\\\":true,\\\"deleted_at\\\":null}},\\\"changes\\\":[],\\\"following\\\":null},\\\"historical_position_id\\\":3,\\\"position_rates\\\":{\\\"opening\\\":{\\\"id\\\":4,\\\"effective_at\\\":\\\"2026-12-04T17:00:00+00:00\\\",\\\"actor_id\\\":1,\\\"prior\\\":null,\\\"values\\\":{\\\"base_salary\\\":\\\"0\\\",\\\"hourly_rate\\\":\\\"36000\\\"}},\\\"changes\\\":[],\\\"following\\\":null},\\\"rate\\\":\\\"36000\\\",\\\"basis\\\":\\\"hourly\\\",\\\"hourly_basis_observed\\\":true,\\\"fixed_basis_observed\\\":false,\\\"conflicting\\\":false,\\\"basis_conflicting\\\":false,\\\"changed\\\":false,\\\"uniform\\\":true},\\\"compensation_change_seen\\\":false,\\\"zero_rate\\\":false,\\\"payroll_store_id\\\":1,\\\"payroll_store_name\\\":\\\"A Cho\\\\u00e9n B\\\\u1ebfn S\\\\u00f4ng\\\",\\\"period_rate\\\":\\\"36000\\\",\\\"submitted_period_rate\\\":null,\\\"manual_fixed_amount\\\":null,\\\"compensation_reason\\\":null,\\\"adjustment_reason\\\":null}\",\"status\":\"draft\",\"payroll_period_id\":1,\"updated_at\":\"2026-12-09 21:45:23\",\"created_at\":\"2026-12-09 21:45:23\",\"id\":1}','127.0.0.1','2026-12-09 14:45:23','2026-12-09 14:45:23');
-/*!40000 ALTER TABLE `audit_logs` ENABLE KEYS */;
+LOCK TABLES `nhat_ky_hoat_dong` WRITE;
+/*!40000 ALTER TABLE `nhat_ky_hoat_dong` DISABLE KEYS */;
+INSERT INTO `nhat_ky_hoat_dong` VALUES (1,1,'attendance.corrected','attendances',1,'{\"schedule_id\":1,\"store_id\":1,\"schedule_status\":\"scheduled\",\"check_in_time\":null,\"check_out_time\":null,\"record\":null}','{\"schedule_id\":1,\"store_id\":1,\"schedule_status\":\"completed\",\"check_in_time\":\"14:00:00\",\"check_out_time\":\"20:00:00\",\"record\":{\"check_in_at\":\"2026-12-05T07:00:00.000000Z\",\"check_out_at\":\"2026-12-05T13:00:00.000000Z\",\"status\":\"completed\",\"late_minutes\":0,\"early_leave_minutes\":0,\"actual_work_seconds\":21600,\"scheduled_start_at\":\"2026-12-05T07:00:00.000000Z\",\"scheduled_end_at\":\"2026-12-05T13:00:00.000000Z\",\"scheduled_break_minutes\":30,\"revision\":1},\"reason\":\"\\u0110\\u1ed1i so\\u00e1t gi\\u1edd v\\u00e0o, ra theo s\\u1ed5 giao ca\"}',NULL,'2026-12-09 14:45:23','2026-12-09 14:45:23'),(2,1,'attendance.corrected','attendances',2,'{\"schedule_id\":2,\"store_id\":1,\"schedule_status\":\"scheduled\",\"check_in_time\":null,\"check_out_time\":null,\"record\":null}','{\"schedule_id\":2,\"store_id\":1,\"schedule_status\":\"completed\",\"check_in_time\":\"22:08:00\",\"check_out_time\":\"06:25:00\",\"record\":{\"check_in_at\":\"2026-12-07T15:08:00.000000Z\",\"check_out_at\":\"2026-12-07T23:25:00.000000Z\",\"status\":\"completed\",\"late_minutes\":8,\"early_leave_minutes\":5,\"actual_work_seconds\":29820,\"scheduled_start_at\":\"2026-12-07T15:00:00.000000Z\",\"scheduled_end_at\":\"2026-12-07T23:30:00.000000Z\",\"scheduled_break_minutes\":30,\"revision\":1},\"reason\":\"\\u0110\\u1ed1i so\\u00e1t gi\\u1edd v\\u00e0o, ra theo s\\u1ed5 giao ca\"}',NULL,'2026-12-09 14:45:23','2026-12-09 14:45:23'),(3,1,'attendance.corrected','attendances',3,'{\"schedule_id\":3,\"store_id\":1,\"schedule_status\":\"scheduled\",\"check_in_time\":null,\"check_out_time\":null,\"record\":null}','{\"schedule_id\":3,\"store_id\":1,\"schedule_status\":\"completed\",\"check_in_time\":\"14:00:00\",\"check_out_time\":\"20:00:00\",\"record\":{\"check_in_at\":\"2026-12-09T07:00:00.000000Z\",\"check_out_at\":\"2026-12-09T13:00:00.000000Z\",\"status\":\"completed\",\"late_minutes\":0,\"early_leave_minutes\":0,\"actual_work_seconds\":21600,\"scheduled_start_at\":\"2026-12-09T07:00:00.000000Z\",\"scheduled_end_at\":\"2026-12-09T13:00:00.000000Z\",\"scheduled_break_minutes\":30,\"revision\":1},\"reason\":\"\\u0110\\u1ed1i so\\u00e1t gi\\u1edd v\\u00e0o, ra theo s\\u1ed5 giao ca\"}',NULL,'2026-12-09 14:45:23','2026-12-09 14:45:23'),(4,1,'compensation.observed','positions',3,NULL,'{\"base_salary\":\"0\",\"hourly_rate\":\"36000\"}',NULL,'2026-12-04 10:00:00','2026-12-04 10:00:00'),(5,1,'compensation.observed','employees',3,NULL,'{\"position_id\":3,\"pay_basis\":\"hourly\",\"hire_date\":\"2026-10-26\",\"active\":true,\"deleted_at\":null}',NULL,'2026-12-04 10:00:00','2026-12-04 10:00:00'),(6,1,'attendance.corrected','attendances',4,'{\"schedule_id\":6,\"store_id\":1,\"schedule_status\":\"scheduled\",\"check_in_time\":null,\"check_out_time\":null,\"record\":null}','{\"schedule_id\":6,\"store_id\":1,\"schedule_status\":\"completed\",\"check_in_time\":\"22:00:00\",\"check_out_time\":\"06:00:00\",\"record\":{\"check_in_at\":\"2026-12-08T15:00:00.000000Z\",\"check_out_at\":\"2026-12-08T23:00:00.000000Z\",\"status\":\"completed\",\"late_minutes\":0,\"early_leave_minutes\":0,\"actual_work_seconds\":28800,\"scheduled_start_at\":\"2026-12-08T15:00:00.000000Z\",\"scheduled_end_at\":\"2026-12-08T23:00:00.000000Z\",\"scheduled_break_minutes\":30,\"revision\":1},\"reason\":\"\\u0110\\u1ed1i so\\u00e1t gi\\u1edd v\\u00e0o, ra theo s\\u1ed5 giao ca\"}',NULL,'2026-12-09 14:45:23','2026-12-09 14:45:23'),(7,3,'leave_requests.submitted','leave_requests',1,NULL,'{\"status\":\"pending\",\"reason\":\"Gi\\u1ea3i quy\\u1ebft vi\\u1ec7c gia \\u0111\\u00ecnh\"}',NULL,'2026-12-09 14:45:23','2026-12-09 14:45:23'),(8,3,'shift_exchange_requests.submitted','shift_exchange_requests',1,NULL,'{\"status\":\"pending\",\"reason\":\"\\u0110\\u1ed5i l\\u1ecbch \\u0111\\u1ec3 gi\\u1ea3i quy\\u1ebft vi\\u1ec7c c\\u00e1 nh\\u00e2n\"}',NULL,'2026-12-09 14:45:23','2026-12-09 14:45:23'),(9,1,'payrolls.calculated','payrolls',1,NULL,'{\"employee_id\":3,\"store_id\":1,\"actual_work_seconds\":28800,\"pay_basis\":\"hourly\",\"hourly_rate\":\"36000\",\"base_salary\":\"288000\",\"overtime_pay\":0,\"allowances\":\"0\",\"deductions\":\"0\",\"total_salary\":\"288000\",\"source_hash\":\"90535f3acc7aebae419f9f9a6c038d414348b804de5f6b1c8a6e84b32e11a51a\",\"calculation_inputs\":\"{\\\"version\\\":3,\\\"start_date\\\":\\\"2026-12-06\\\",\\\"end_date\\\":\\\"2026-12-08\\\",\\\"employee_id\\\":3,\\\"employee_code\\\":\\\"NV003\\\",\\\"employee_name\\\":\\\"Ng\\\\u00f4 Minh Khoa\\\",\\\"store_id\\\":1,\\\"store_name\\\":\\\"A Cho\\\\u00e9n B\\\\u1ebfn S\\\\u00f4ng\\\",\\\"position_id\\\":3,\\\"hire_date\\\":\\\"2026-10-26\\\",\\\"employment_active\\\":true,\\\"deleted_at\\\":null,\\\"basis\\\":\\\"hourly\\\",\\\"current_position_rate\\\":\\\"36000\\\",\\\"attendance\\\":[{\\\"id\\\":4,\\\"revision\\\":1,\\\"schedule_id\\\":6,\\\"work_date\\\":\\\"2026-12-08\\\",\\\"store_id\\\":1,\\\"shift_id\\\":4,\\\"scheduled_shift_id\\\":4,\\\"scheduled_employee_id\\\":3,\\\"schedule_status\\\":null,\\\"check_in_at\\\":\\\"2026-12-08T15:00:00+00:00\\\",\\\"check_out_at\\\":\\\"2026-12-08T23:00:00+00:00\\\",\\\"overtime_minutes\\\":0,\\\"seconds\\\":28800}],\\\"approved_leave\\\":[],\\\"issues\\\":[],\\\"seconds\\\":28800,\\\"schedules\\\":[{\\\"id\\\":6,\\\"version\\\":1,\\\"date\\\":\\\"2026-12-08\\\",\\\"status\\\":\\\"completed\\\",\\\"shift_id\\\":4,\\\"store_id\\\":1,\\\"starts_at\\\":\\\"2026-12-08T15:00:00+00:00\\\",\\\"ends_at\\\":\\\"2026-12-08T23:00:00+00:00\\\"}],\\\"period_ends_at\\\":\\\"2026-12-08T17:00:00+00:00\\\",\\\"unfinished_until\\\":\\\"2026-12-08T23:00:00+00:00\\\",\\\"compensation_history\\\":{\\\"employment\\\":{\\\"opening\\\":{\\\"id\\\":5,\\\"effective_at\\\":\\\"2026-12-04T17:00:00+00:00\\\",\\\"actor_id\\\":1,\\\"prior\\\":null,\\\"values\\\":{\\\"position_id\\\":3,\\\"pay_basis\\\":\\\"hourly\\\",\\\"hire_date\\\":\\\"2026-10-26\\\",\\\"active\\\":true,\\\"deleted_at\\\":null}},\\\"changes\\\":[],\\\"following\\\":null},\\\"historical_position_id\\\":3,\\\"position_rates\\\":{\\\"opening\\\":{\\\"id\\\":4,\\\"effective_at\\\":\\\"2026-12-04T17:00:00+00:00\\\",\\\"actor_id\\\":1,\\\"prior\\\":null,\\\"values\\\":{\\\"base_salary\\\":\\\"0\\\",\\\"hourly_rate\\\":\\\"36000\\\"}},\\\"changes\\\":[],\\\"following\\\":null},\\\"rate\\\":\\\"36000\\\",\\\"basis\\\":\\\"hourly\\\",\\\"hourly_basis_observed\\\":true,\\\"fixed_basis_observed\\\":false,\\\"conflicting\\\":false,\\\"basis_conflicting\\\":false,\\\"changed\\\":false,\\\"uniform\\\":true},\\\"compensation_change_seen\\\":false,\\\"zero_rate\\\":false,\\\"payroll_store_id\\\":1,\\\"payroll_store_name\\\":\\\"A Cho\\\\u00e9n B\\\\u1ebfn S\\\\u00f4ng\\\",\\\"period_rate\\\":\\\"36000\\\",\\\"submitted_period_rate\\\":null,\\\"manual_fixed_amount\\\":null,\\\"compensation_reason\\\":null,\\\"adjustment_reason\\\":null}\",\"status\":\"draft\",\"payroll_period_id\":1,\"updated_at\":\"2026-12-09 21:45:23\",\"created_at\":\"2026-12-09 21:45:23\",\"id\":1}','127.0.0.1','2026-12-09 14:45:23','2026-12-09 14:45:23');
+/*!40000 ALTER TABLE `nhat_ky_hoat_dong` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
@@ -104,36 +104,36 @@ LOCK TABLES `cache_locks` WRITE;
 UNLOCK TABLES;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `employees` (
+CREATE TABLE `nhan_vien` (
   `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
-  `user_id` bigint(20) unsigned NOT NULL,
-  `store_id` bigint(20) unsigned NOT NULL,
-  `position_id` bigint(20) unsigned NOT NULL,
-  `employee_code` varchar(255) NOT NULL,
-  `phone` varchar(255) DEFAULT NULL,
-  `address` varchar(255) DEFAULT NULL,
-  `date_of_birth` date DEFAULT NULL,
-  `hire_date` date DEFAULT NULL,
-  `is_active` tinyint(1) NOT NULL DEFAULT 1,
+  `tai_khoan_id` bigint(20) unsigned NOT NULL,
+  `cua_hang_id` bigint(20) unsigned NOT NULL,
+  `chuc_vu_id` bigint(20) unsigned NOT NULL,
+  `ma_nhan_vien` varchar(255) NOT NULL,
+  `so_dien_thoai` varchar(255) DEFAULT NULL,
+  `dia_chi` varchar(255) DEFAULT NULL,
+  `ngay_sinh` date DEFAULT NULL,
+  `ngay_vao_lam` date DEFAULT NULL,
+  `dang_hoat_dong` tinyint(1) NOT NULL DEFAULT 1,
   `deleted_at` timestamp NULL DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
-  `pay_basis` varchar(12) DEFAULT NULL,
+  `hinh_thuc_tra_luong` varchar(12) DEFAULT NULL,
   PRIMARY KEY (`id`),
-  UNIQUE KEY `employees_user_id_unique` (`user_id`),
-  UNIQUE KEY `employees_employee_code_unique` (`employee_code`),
-  KEY `employees_position_id_foreign` (`position_id`),
-  KEY `employees_store_id_position_id_is_active_index` (`store_id`,`position_id`,`is_active`),
-  CONSTRAINT `employees_position_id_foreign` FOREIGN KEY (`position_id`) REFERENCES `positions` (`id`),
-  CONSTRAINT `employees_store_id_foreign` FOREIGN KEY (`store_id`) REFERENCES `stores` (`id`),
-  CONSTRAINT `employees_user_id_foreign` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE
+  UNIQUE KEY `employees_user_id_unique` (`tai_khoan_id`),
+  UNIQUE KEY `employees_employee_code_unique` (`ma_nhan_vien`),
+  KEY `employees_position_id_foreign` (`chuc_vu_id`),
+  KEY `employees_store_id_position_id_is_active_index` (`cua_hang_id`,`chuc_vu_id`,`dang_hoat_dong`),
+  CONSTRAINT `employees_position_id_foreign` FOREIGN KEY (`chuc_vu_id`) REFERENCES `chuc_vu` (`id`),
+  CONSTRAINT `employees_store_id_foreign` FOREIGN KEY (`cua_hang_id`) REFERENCES `cua_hang` (`id`),
+  CONSTRAINT `employees_user_id_foreign` FOREIGN KEY (`tai_khoan_id`) REFERENCES `tai_khoan` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
-LOCK TABLES `employees` WRITE;
-/*!40000 ALTER TABLE `employees` DISABLE KEYS */;
-INSERT INTO `employees` VALUES (1,2,1,1,'NV001',NULL,NULL,NULL,'2026-09-09',1,NULL,'2026-12-09 14:45:22','2026-12-09 14:45:22','fixed'),(2,3,1,2,'NV002',NULL,NULL,NULL,'2026-09-09',1,NULL,'2026-12-09 14:45:22','2026-12-09 14:45:22','hourly'),(3,4,1,3,'P5-DEMO-NV',NULL,NULL,NULL,'2026-10-26',1,NULL,'2026-12-09 14:45:23','2026-12-09 14:45:23','hourly');
-/*!40000 ALTER TABLE `employees` ENABLE KEYS */;
+LOCK TABLES `nhan_vien` WRITE;
+/*!40000 ALTER TABLE `nhan_vien` DISABLE KEYS */;
+INSERT INTO `nhan_vien` VALUES (1,2,1,1,'NV001',NULL,NULL,NULL,'2026-09-09',1,NULL,'2026-12-09 14:45:22','2026-12-09 14:45:22','fixed'),(2,3,1,2,'NV002',NULL,NULL,NULL,'2026-09-09',1,NULL,'2026-12-09 14:45:22','2026-12-09 14:45:22','hourly'),(3,4,1,3,'NV003',NULL,NULL,NULL,'2026-10-26',1,NULL,'2026-12-09 14:45:23','2026-12-09 14:45:23','hourly');
+/*!40000 ALTER TABLE `nhan_vien` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
@@ -197,37 +197,37 @@ LOCK TABLES `jobs` WRITE;
 UNLOCK TABLES;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `leave_requests` (
+CREATE TABLE `yeu_cau_nghi_phep` (
   `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
-  `employee_id` bigint(20) unsigned NOT NULL,
-  `approved_by_id` bigint(20) unsigned DEFAULT NULL,
-  `leave_type` varchar(255) NOT NULL,
-  `start_date` date NOT NULL,
-  `end_date` date NOT NULL,
-  `total_days` int(10) unsigned NOT NULL,
-  `reason` text NOT NULL,
-  `status` varchar(255) NOT NULL DEFAULT 'pending',
-  `admin_note` text DEFAULT NULL,
+  `nhan_vien_id` bigint(20) unsigned NOT NULL,
+  `nguoi_duyet_id` bigint(20) unsigned DEFAULT NULL,
+  `loai_nghi_phep` varchar(255) NOT NULL,
+  `ngay_bat_dau` date NOT NULL,
+  `ngay_ket_thuc` date NOT NULL,
+  `tong_so_ngay` int(10) unsigned NOT NULL,
+  `ly_do` text NOT NULL,
+  `trang_thai` varchar(255) NOT NULL DEFAULT 'pending',
+  `ghi_chu_nguoi_duyet` text DEFAULT NULL,
   `deleted_at` timestamp NULL DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
-  `store_id` bigint(20) unsigned DEFAULT NULL,
-  `decided_at` datetime DEFAULT NULL,
-  `schedule_history` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`schedule_history`)),
+  `cua_hang_id` bigint(20) unsigned DEFAULT NULL,
+  `thoi_diem_xu_ly` datetime DEFAULT NULL,
+  `lich_su_lich_lam` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`lich_su_lich_lam`)),
   PRIMARY KEY (`id`),
-  KEY `leave_requests_approved_by_id_foreign` (`approved_by_id`),
-  KEY `leave_requests_employee_id_status_index` (`employee_id`,`status`),
-  KEY `leave_requests_store_id_status_index` (`store_id`,`status`),
-  CONSTRAINT `leave_requests_approved_by_id_foreign` FOREIGN KEY (`approved_by_id`) REFERENCES `users` (`id`) ON DELETE SET NULL,
-  CONSTRAINT `leave_requests_employee_id_foreign` FOREIGN KEY (`employee_id`) REFERENCES `employees` (`id`) ON DELETE CASCADE,
-  CONSTRAINT `leave_requests_store_id_foreign` FOREIGN KEY (`store_id`) REFERENCES `stores` (`id`)
+  KEY `leave_requests_approved_by_id_foreign` (`nguoi_duyet_id`),
+  KEY `leave_requests_employee_id_status_index` (`nhan_vien_id`,`trang_thai`),
+  KEY `leave_requests_store_id_status_index` (`cua_hang_id`,`trang_thai`),
+  CONSTRAINT `leave_requests_approved_by_id_foreign` FOREIGN KEY (`nguoi_duyet_id`) REFERENCES `tai_khoan` (`id`) ON DELETE SET NULL,
+  CONSTRAINT `leave_requests_employee_id_foreign` FOREIGN KEY (`nhan_vien_id`) REFERENCES `nhan_vien` (`id`) ON DELETE CASCADE,
+  CONSTRAINT `leave_requests_store_id_foreign` FOREIGN KEY (`cua_hang_id`) REFERENCES `cua_hang` (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
-LOCK TABLES `leave_requests` WRITE;
-/*!40000 ALTER TABLE `leave_requests` DISABLE KEYS */;
-INSERT INTO `leave_requests` VALUES (1,2,NULL,'personal','2026-12-18','2026-12-18',1,'Demo Phase 5 · Nghỉ việc riêng','pending',NULL,NULL,'2026-12-09 14:45:23','2026-12-09 14:45:23',1,NULL,NULL);
-/*!40000 ALTER TABLE `leave_requests` ENABLE KEYS */;
+LOCK TABLES `yeu_cau_nghi_phep` WRITE;
+/*!40000 ALTER TABLE `yeu_cau_nghi_phep` DISABLE KEYS */;
+INSERT INTO `yeu_cau_nghi_phep` VALUES (1,2,NULL,'personal','2026-12-18','2026-12-18',1,'Giải quyết việc gia đình','pending',NULL,NULL,'2026-12-09 14:45:23','2026-12-09 14:45:23',1,NULL,NULL);
+/*!40000 ALTER TABLE `yeu_cau_nghi_phep` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
@@ -236,35 +236,35 @@ CREATE TABLE `migrations` (
   `migration` varchar(255) NOT NULL,
   `batch` int(11) NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=27 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 LOCK TABLES `migrations` WRITE;
 /*!40000 ALTER TABLE `migrations` DISABLE KEYS */;
-INSERT INTO `migrations` VALUES (1,'0001_01_01_000000_create_users_table',1),(2,'0001_01_01_000001_create_cache_table',1),(3,'0001_01_01_000002_create_jobs_table',1),(4,'2025_01_01_000003_create_roles_table',1),(5,'2025_01_01_000004_create_stores_table',1),(6,'2025_01_01_000005_create_positions_table',1),(7,'2025_01_01_000006_add_role_id_foreign_to_users_table',1),(8,'2025_01_01_000007_create_employees_table',1),(9,'2025_01_01_000008_create_shifts_table',1),(10,'2025_01_01_000009_create_work_schedules_table',1),(11,'2025_01_01_000010_create_attendances_table',1),(12,'2025_01_01_000011_create_leave_requests_table',1),(13,'2025_01_01_000012_create_shift_exchange_requests_table',1),(14,'2025_01_01_000013_create_payroll_periods_table',1),(15,'2025_01_01_000014_create_payrolls_table',1),(16,'2025_01_01_000015_create_payroll_details_table',1),(17,'2025_01_01_000016_create_notifications_table',1),(18,'2025_01_01_000017_create_audit_logs_table',1),(19,'2026_12_03_000001_add_session_version_to_users_table',1),(20,'2026_12_03_000002_add_attendance_snapshots',1),(21,'2026_12_03_000003_add_attendance_schedule_version',1),(22,'2026_12_03_000004_index_attendance_intervals',1),(23,'2026_12_03_000005_add_workforce_request_metadata',1),(24,'2026_12_08_000001_add_payroll_calculation_snapshot',1),(25,'2026_12_08_000002_add_employee_pay_basis',1),(26,'2026_12_09_000001_add_phase_one_account_status',1);
+INSERT INTO `migrations` VALUES (1,'2026_12_10_000001_tao_co_so_du_lieu_nhan_su',1);
 /*!40000 ALTER TABLE `migrations` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `notifications` (
+CREATE TABLE `thong_bao` (
   `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
-  `user_id` bigint(20) unsigned NOT NULL,
-  `title` varchar(255) NOT NULL,
-  `content` text NOT NULL,
-  `type` varchar(255) NOT NULL DEFAULT 'info',
-  `is_read` tinyint(1) NOT NULL DEFAULT 0,
-  `action_url` varchar(255) DEFAULT NULL,
+  `tai_khoan_id` bigint(20) unsigned NOT NULL,
+  `tieu_de` varchar(255) NOT NULL,
+  `noi_dung` text NOT NULL,
+  `loai` varchar(255) NOT NULL DEFAULT 'info',
+  `da_doc` tinyint(1) NOT NULL DEFAULT 0,
+  `url_hanh_dong` varchar(255) DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`),
-  KEY `notifications_user_id_is_read_index` (`user_id`,`is_read`),
-  CONSTRAINT `notifications_user_id_foreign` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE
+  KEY `notifications_user_id_is_read_index` (`tai_khoan_id`,`da_doc`),
+  CONSTRAINT `notifications_user_id_foreign` FOREIGN KEY (`tai_khoan_id`) REFERENCES `tai_khoan` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
-LOCK TABLES `notifications` WRITE;
-/*!40000 ALTER TABLE `notifications` DISABLE KEYS */;
-/*!40000 ALTER TABLE `notifications` ENABLE KEYS */;
+LOCK TABLES `thong_bao` WRITE;
+/*!40000 ALTER TABLE `thong_bao` DISABLE KEYS */;
+/*!40000 ALTER TABLE `thong_bao` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
@@ -282,139 +282,139 @@ LOCK TABLES `password_reset_tokens` WRITE;
 UNLOCK TABLES;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `payroll_attendance_allocations` (
-  `attendance_id` bigint(20) unsigned NOT NULL,
-  `payroll_id` bigint(20) unsigned NOT NULL,
-  PRIMARY KEY (`attendance_id`),
-  KEY `payroll_attendance_allocations_payroll_id_foreign` (`payroll_id`),
-  CONSTRAINT `payroll_attendance_allocations_attendance_id_foreign` FOREIGN KEY (`attendance_id`) REFERENCES `attendances` (`id`),
-  CONSTRAINT `payroll_attendance_allocations_payroll_id_foreign` FOREIGN KEY (`payroll_id`) REFERENCES `payrolls` (`id`)
+CREATE TABLE `phan_bo_cham_cong` (
+  `cham_cong_id` bigint(20) unsigned NOT NULL,
+  `bang_luong_id` bigint(20) unsigned NOT NULL,
+  PRIMARY KEY (`cham_cong_id`),
+  KEY `payroll_attendance_allocations_payroll_id_foreign` (`bang_luong_id`),
+  CONSTRAINT `payroll_attendance_allocations_attendance_id_foreign` FOREIGN KEY (`cham_cong_id`) REFERENCES `cham_cong` (`id`),
+  CONSTRAINT `payroll_attendance_allocations_payroll_id_foreign` FOREIGN KEY (`bang_luong_id`) REFERENCES `bang_luong` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
-LOCK TABLES `payroll_attendance_allocations` WRITE;
-/*!40000 ALTER TABLE `payroll_attendance_allocations` DISABLE KEYS */;
-/*!40000 ALTER TABLE `payroll_attendance_allocations` ENABLE KEYS */;
+LOCK TABLES `phan_bo_cham_cong` WRITE;
+/*!40000 ALTER TABLE `phan_bo_cham_cong` DISABLE KEYS */;
+/*!40000 ALTER TABLE `phan_bo_cham_cong` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `payroll_details` (
+CREATE TABLE `chi_tiet_luong` (
   `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
-  `payroll_id` bigint(20) unsigned NOT NULL,
-  `description` varchar(255) NOT NULL,
-  `amount` decimal(15,0) NOT NULL,
-  `type` varchar(255) NOT NULL,
+  `bang_luong_id` bigint(20) unsigned NOT NULL,
+  `mo_ta` varchar(255) NOT NULL,
+  `so_tien` decimal(15,0) NOT NULL,
+  `loai` varchar(255) NOT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`),
-  KEY `payroll_details_payroll_id_foreign` (`payroll_id`),
-  CONSTRAINT `payroll_details_payroll_id_foreign` FOREIGN KEY (`payroll_id`) REFERENCES `payrolls` (`id`) ON DELETE CASCADE
+  KEY `payroll_details_payroll_id_foreign` (`bang_luong_id`),
+  CONSTRAINT `payroll_details_payroll_id_foreign` FOREIGN KEY (`bang_luong_id`) REFERENCES `bang_luong` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
-LOCK TABLES `payroll_details` WRITE;
-/*!40000 ALTER TABLE `payroll_details` DISABLE KEYS */;
-/*!40000 ALTER TABLE `payroll_details` ENABLE KEYS */;
+LOCK TABLES `chi_tiet_luong` WRITE;
+/*!40000 ALTER TABLE `chi_tiet_luong` DISABLE KEYS */;
+/*!40000 ALTER TABLE `chi_tiet_luong` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `payroll_periods` (
+CREATE TABLE `ky_luong` (
   `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
-  `name` varchar(255) NOT NULL,
-  `start_date` date NOT NULL,
-  `end_date` date NOT NULL,
-  `status` varchar(255) NOT NULL DEFAULT 'open',
+  `ten` varchar(255) NOT NULL,
+  `ngay_bat_dau` date NOT NULL,
+  `ngay_ket_thuc` date NOT NULL,
+  `trang_thai` varchar(255) NOT NULL DEFAULT 'open',
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
-LOCK TABLES `payroll_periods` WRITE;
-/*!40000 ALTER TABLE `payroll_periods` DISABLE KEYS */;
-INSERT INTO `payroll_periods` VALUES (1,'Demo Phase 5 · Lương theo giờ','2026-12-06','2026-12-08','open','2026-12-09 14:45:23','2026-12-09 14:45:23');
-/*!40000 ALTER TABLE `payroll_periods` ENABLE KEYS */;
+LOCK TABLES `ky_luong` WRITE;
+/*!40000 ALTER TABLE `ky_luong` DISABLE KEYS */;
+INSERT INTO `ky_luong` VALUES (1,'Kỳ lương theo giờ · Bến Sông','2026-12-06','2026-12-08','open','2026-12-09 14:45:23','2026-12-09 14:45:23');
+/*!40000 ALTER TABLE `ky_luong` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `payrolls` (
+CREATE TABLE `bang_luong` (
   `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
-  `payroll_period_id` bigint(20) unsigned NOT NULL,
-  `employee_id` bigint(20) unsigned NOT NULL,
-  `base_salary` decimal(15,0) NOT NULL DEFAULT 0,
-  `overtime_pay` decimal(15,0) NOT NULL DEFAULT 0,
-  `allowances` decimal(15,0) NOT NULL DEFAULT 0,
-  `deductions` decimal(15,0) NOT NULL DEFAULT 0,
-  `total_salary` decimal(15,0) NOT NULL DEFAULT 0,
-  `status` varchar(255) NOT NULL DEFAULT 'draft',
+  `ky_luong_id` bigint(20) unsigned NOT NULL,
+  `nhan_vien_id` bigint(20) unsigned NOT NULL,
+  `luong_co_ban` decimal(15,0) NOT NULL DEFAULT 0,
+  `tien_tang_ca` decimal(15,0) NOT NULL DEFAULT 0,
+  `phu_cap` decimal(15,0) NOT NULL DEFAULT 0,
+  `khau_tru` decimal(15,0) NOT NULL DEFAULT 0,
+  `tong_luong` decimal(15,0) NOT NULL DEFAULT 0,
+  `trang_thai` varchar(255) NOT NULL DEFAULT 'draft',
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
-  `store_id` bigint(20) unsigned DEFAULT NULL,
-  `actual_work_seconds` bigint(20) unsigned DEFAULT NULL,
-  `pay_basis` varchar(12) DEFAULT NULL,
-  `hourly_rate` decimal(15,0) DEFAULT NULL,
-  `calculation_inputs` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`calculation_inputs`)),
-  `source_hash` varchar(64) DEFAULT NULL,
+  `cua_hang_id` bigint(20) unsigned DEFAULT NULL,
+  `so_giay_lam_thuc_te` bigint(20) unsigned DEFAULT NULL,
+  `hinh_thuc_tra_luong` varchar(12) DEFAULT NULL,
+  `luong_theo_gio` decimal(15,0) DEFAULT NULL,
+  `dau_vao_tinh_luong` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`dau_vao_tinh_luong`)),
+  `ma_bam_nguon` varchar(64) DEFAULT NULL,
   PRIMARY KEY (`id`),
-  UNIQUE KEY `payrolls_payroll_period_id_employee_id_unique` (`payroll_period_id`,`employee_id`),
-  KEY `payrolls_employee_id_foreign` (`employee_id`),
-  KEY `payrolls_payroll_period_id_status_index` (`payroll_period_id`,`status`),
-  KEY `payrolls_store_id_foreign` (`store_id`),
-  CONSTRAINT `payrolls_employee_id_foreign` FOREIGN KEY (`employee_id`) REFERENCES `employees` (`id`),
-  CONSTRAINT `payrolls_payroll_period_id_foreign` FOREIGN KEY (`payroll_period_id`) REFERENCES `payroll_periods` (`id`) ON DELETE CASCADE,
-  CONSTRAINT `payrolls_store_id_foreign` FOREIGN KEY (`store_id`) REFERENCES `stores` (`id`)
+  UNIQUE KEY `payrolls_payroll_period_id_employee_id_unique` (`ky_luong_id`,`nhan_vien_id`),
+  KEY `payrolls_employee_id_foreign` (`nhan_vien_id`),
+  KEY `payrolls_payroll_period_id_status_index` (`ky_luong_id`,`trang_thai`),
+  KEY `payrolls_store_id_foreign` (`cua_hang_id`),
+  CONSTRAINT `payrolls_employee_id_foreign` FOREIGN KEY (`nhan_vien_id`) REFERENCES `nhan_vien` (`id`),
+  CONSTRAINT `payrolls_payroll_period_id_foreign` FOREIGN KEY (`ky_luong_id`) REFERENCES `ky_luong` (`id`) ON DELETE CASCADE,
+  CONSTRAINT `payrolls_store_id_foreign` FOREIGN KEY (`cua_hang_id`) REFERENCES `cua_hang` (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
-LOCK TABLES `payrolls` WRITE;
-/*!40000 ALTER TABLE `payrolls` DISABLE KEYS */;
-INSERT INTO `payrolls` VALUES (1,1,3,288000,0,0,0,288000,'draft','2026-12-09 14:45:23','2026-12-09 14:45:23',1,28800,'hourly',36000,'{\"version\":3,\"start_date\":\"2026-12-06\",\"end_date\":\"2026-12-08\",\"employee_id\":3,\"employee_code\":\"P5-DEMO-NV\",\"employee_name\":\"Ng\\u00f4 Minh Khoa (Demo)\",\"store_id\":1,\"store_name\":\"A Cho\\u00e9n B\\u1ebfn S\\u00f4ng\",\"position_id\":3,\"hire_date\":\"2026-10-26\",\"employment_active\":true,\"deleted_at\":null,\"basis\":\"hourly\",\"current_position_rate\":\"36000\",\"attendance\":[{\"id\":4,\"revision\":1,\"schedule_id\":6,\"work_date\":\"2026-12-08\",\"store_id\":1,\"shift_id\":4,\"scheduled_shift_id\":4,\"scheduled_employee_id\":3,\"schedule_status\":null,\"check_in_at\":\"2026-12-08T15:00:00+00:00\",\"check_out_at\":\"2026-12-08T23:00:00+00:00\",\"overtime_minutes\":0,\"seconds\":28800}],\"approved_leave\":[],\"issues\":[],\"seconds\":28800,\"schedules\":[{\"id\":6,\"version\":1,\"date\":\"2026-12-08\",\"status\":\"completed\",\"shift_id\":4,\"store_id\":1,\"starts_at\":\"2026-12-08T15:00:00+00:00\",\"ends_at\":\"2026-12-08T23:00:00+00:00\"}],\"period_ends_at\":\"2026-12-08T17:00:00+00:00\",\"unfinished_until\":\"2026-12-08T23:00:00+00:00\",\"compensation_history\":{\"employment\":{\"opening\":{\"id\":5,\"effective_at\":\"2026-12-04T17:00:00+00:00\",\"actor_id\":1,\"prior\":null,\"values\":{\"position_id\":3,\"pay_basis\":\"hourly\",\"hire_date\":\"2026-10-26\",\"active\":true,\"deleted_at\":null}},\"changes\":[],\"following\":null},\"historical_position_id\":3,\"position_rates\":{\"opening\":{\"id\":4,\"effective_at\":\"2026-12-04T17:00:00+00:00\",\"actor_id\":1,\"prior\":null,\"values\":{\"base_salary\":\"0\",\"hourly_rate\":\"36000\"}},\"changes\":[],\"following\":null},\"rate\":\"36000\",\"basis\":\"hourly\",\"hourly_basis_observed\":true,\"fixed_basis_observed\":false,\"conflicting\":false,\"basis_conflicting\":false,\"changed\":false,\"uniform\":true},\"compensation_change_seen\":false,\"zero_rate\":false,\"payroll_store_id\":1,\"payroll_store_name\":\"A Cho\\u00e9n B\\u1ebfn S\\u00f4ng\",\"period_rate\":\"36000\",\"submitted_period_rate\":null,\"manual_fixed_amount\":null,\"compensation_reason\":null,\"adjustment_reason\":null}','85bfb169bfe552dac3792076bce40b3e2b80df6508f88772b5ceef6342b19691');
-/*!40000 ALTER TABLE `payrolls` ENABLE KEYS */;
+LOCK TABLES `bang_luong` WRITE;
+/*!40000 ALTER TABLE `bang_luong` DISABLE KEYS */;
+INSERT INTO `bang_luong` VALUES (1,1,3,288000,0,0,0,288000,'draft','2026-12-09 14:45:23','2026-12-09 14:45:23',1,28800,'hourly',36000,'{\"version\":3,\"start_date\":\"2026-12-06\",\"end_date\":\"2026-12-08\",\"employee_id\":3,\"employee_code\":\"NV003\",\"employee_name\":\"Ng\\u00f4 Minh Khoa\",\"store_id\":1,\"store_name\":\"A Cho\\u00e9n B\\u1ebfn S\\u00f4ng\",\"position_id\":3,\"hire_date\":\"2026-10-26\",\"employment_active\":true,\"deleted_at\":null,\"basis\":\"hourly\",\"current_position_rate\":\"36000\",\"attendance\":[{\"id\":4,\"revision\":1,\"schedule_id\":6,\"work_date\":\"2026-12-08\",\"store_id\":1,\"shift_id\":4,\"scheduled_shift_id\":4,\"scheduled_employee_id\":3,\"schedule_status\":null,\"check_in_at\":\"2026-12-08T15:00:00+00:00\",\"check_out_at\":\"2026-12-08T23:00:00+00:00\",\"overtime_minutes\":0,\"seconds\":28800}],\"approved_leave\":[],\"issues\":[],\"seconds\":28800,\"schedules\":[{\"id\":6,\"version\":1,\"date\":\"2026-12-08\",\"status\":\"completed\",\"shift_id\":4,\"store_id\":1,\"starts_at\":\"2026-12-08T15:00:00+00:00\",\"ends_at\":\"2026-12-08T23:00:00+00:00\"}],\"period_ends_at\":\"2026-12-08T17:00:00+00:00\",\"unfinished_until\":\"2026-12-08T23:00:00+00:00\",\"compensation_history\":{\"employment\":{\"opening\":{\"id\":5,\"effective_at\":\"2026-12-04T17:00:00+00:00\",\"actor_id\":1,\"prior\":null,\"values\":{\"position_id\":3,\"pay_basis\":\"hourly\",\"hire_date\":\"2026-10-26\",\"active\":true,\"deleted_at\":null}},\"changes\":[],\"following\":null},\"historical_position_id\":3,\"position_rates\":{\"opening\":{\"id\":4,\"effective_at\":\"2026-12-04T17:00:00+00:00\",\"actor_id\":1,\"prior\":null,\"values\":{\"base_salary\":\"0\",\"hourly_rate\":\"36000\"}},\"changes\":[],\"following\":null},\"rate\":\"36000\",\"basis\":\"hourly\",\"hourly_basis_observed\":true,\"fixed_basis_observed\":false,\"conflicting\":false,\"basis_conflicting\":false,\"changed\":false,\"uniform\":true},\"compensation_change_seen\":false,\"zero_rate\":false,\"payroll_store_id\":1,\"payroll_store_name\":\"A Cho\\u00e9n B\\u1ebfn S\\u00f4ng\",\"period_rate\":\"36000\",\"submitted_period_rate\":null,\"manual_fixed_amount\":null,\"compensation_reason\":null,\"adjustment_reason\":null}','90535f3acc7aebae419f9f9a6c038d414348b804de5f6b1c8a6e84b32e11a51a');
+/*!40000 ALTER TABLE `bang_luong` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `positions` (
+CREATE TABLE `chuc_vu` (
   `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
-  `name` varchar(255) NOT NULL,
-  `code` varchar(255) NOT NULL,
-  `base_salary` decimal(15,0) NOT NULL DEFAULT 0,
-  `hourly_rate` decimal(15,0) NOT NULL DEFAULT 0,
-  `description` text DEFAULT NULL,
-  `is_active` tinyint(1) NOT NULL DEFAULT 1,
+  `ten` varchar(255) NOT NULL,
+  `ma` varchar(255) NOT NULL,
+  `luong_co_ban` decimal(15,0) NOT NULL DEFAULT 0,
+  `luong_theo_gio` decimal(15,0) NOT NULL DEFAULT 0,
+  `mo_ta` text DEFAULT NULL,
+  `dang_hoat_dong` tinyint(1) NOT NULL DEFAULT 1,
   `deleted_at` timestamp NULL DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`),
-  UNIQUE KEY `positions_name_unique` (`name`),
-  UNIQUE KEY `positions_code_unique` (`code`),
-  KEY `positions_is_active_index` (`is_active`)
+  UNIQUE KEY `positions_name_unique` (`ten`),
+  UNIQUE KEY `positions_code_unique` (`ma`),
+  KEY `positions_is_active_index` (`dang_hoat_dong`)
 ) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
-LOCK TABLES `positions` WRITE;
-/*!40000 ALTER TABLE `positions` DISABLE KEYS */;
-INSERT INTO `positions` VALUES (1,'Quản lý cửa hàng','QL',12000000,0,NULL,1,NULL,'2026-12-09 14:45:21','2026-12-09 14:45:21'),(2,'Nhân viên phục vụ','PV',0,32000,NULL,1,NULL,'2026-12-09 14:45:21','2026-12-09 14:45:21'),(3,'Phục vụ · Demo Phase 5','P5-DEMO-HOUR',0,36000,NULL,1,NULL,'2026-12-09 14:45:23','2026-12-09 14:45:23');
-/*!40000 ALTER TABLE `positions` ENABLE KEYS */;
+LOCK TABLES `chuc_vu` WRITE;
+/*!40000 ALTER TABLE `chuc_vu` DISABLE KEYS */;
+INSERT INTO `chuc_vu` VALUES (1,'Quản lý cửa hàng','QL',12000000,0,NULL,1,NULL,'2026-12-09 14:45:21','2026-12-09 14:45:21'),(2,'Nhân viên phục vụ','PV',0,32000,NULL,1,NULL,'2026-12-09 14:45:21','2026-12-09 14:45:21'),(3,'Nhân viên phục vụ theo giờ','PV-TG',0,36000,NULL,1,NULL,'2026-12-09 14:45:23','2026-12-09 14:45:23');
+/*!40000 ALTER TABLE `chuc_vu` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `roles` (
+CREATE TABLE `vai_tro` (
   `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
-  `name` varchar(255) NOT NULL,
+  `ten` varchar(255) NOT NULL,
   `slug` varchar(255) NOT NULL,
-  `description` text DEFAULT NULL,
+  `mo_ta` text DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`),
-  UNIQUE KEY `roles_name_unique` (`name`),
+  UNIQUE KEY `roles_name_unique` (`ten`),
   UNIQUE KEY `roles_slug_unique` (`slug`)
 ) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
-LOCK TABLES `roles` WRITE;
-/*!40000 ALTER TABLE `roles` DISABLE KEYS */;
-INSERT INTO `roles` VALUES (1,'Quản trị viên','admin',NULL,'2026-12-09 14:45:21','2026-12-09 14:45:21'),(2,'Quản lý','manager',NULL,'2026-12-09 14:45:21','2026-12-09 14:45:21'),(3,'Nhân viên','employee',NULL,'2026-12-09 14:45:21','2026-12-09 14:45:21');
-/*!40000 ALTER TABLE `roles` ENABLE KEYS */;
+LOCK TABLES `vai_tro` WRITE;
+/*!40000 ALTER TABLE `vai_tro` DISABLE KEYS */;
+INSERT INTO `vai_tro` VALUES (1,'Quản trị viên','admin',NULL,'2026-12-09 14:45:21','2026-12-09 14:45:21'),(2,'Quản lý','manager',NULL,'2026-12-09 14:45:21','2026-12-09 14:45:21'),(3,'Nhân viên','employee',NULL,'2026-12-09 14:45:21','2026-12-09 14:45:21');
+/*!40000 ALTER TABLE `vai_tro` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
@@ -437,156 +437,156 @@ LOCK TABLES `sessions` WRITE;
 UNLOCK TABLES;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `shift_exchange_requests` (
+CREATE TABLE `yeu_cau_doi_ca` (
   `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
-  `from_employee_id` bigint(20) unsigned NOT NULL,
-  `to_employee_id` bigint(20) unsigned NOT NULL,
-  `work_schedule_id` bigint(20) unsigned NOT NULL,
-  `approved_by_id` bigint(20) unsigned DEFAULT NULL,
-  `reason` text NOT NULL,
-  `status` varchar(255) NOT NULL DEFAULT 'pending',
-  `admin_note` text DEFAULT NULL,
+  `nhan_vien_gui_id` bigint(20) unsigned NOT NULL,
+  `nhan_vien_nhan_id` bigint(20) unsigned NOT NULL,
+  `lich_lam_viec_id` bigint(20) unsigned NOT NULL,
+  `nguoi_duyet_id` bigint(20) unsigned DEFAULT NULL,
+  `ly_do` text NOT NULL,
+  `trang_thai` varchar(255) NOT NULL DEFAULT 'pending',
+  `ghi_chu_nguoi_duyet` text DEFAULT NULL,
   `deleted_at` timestamp NULL DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
-  `store_id` bigint(20) unsigned DEFAULT NULL,
-  `decided_at` datetime DEFAULT NULL,
-  `schedule_history` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`schedule_history`)),
-  `target_schedule_id` bigint(20) unsigned DEFAULT NULL,
-  `consent_version` varchar(64) DEFAULT NULL,
-  `responded_at` datetime DEFAULT NULL,
+  `cua_hang_id` bigint(20) unsigned DEFAULT NULL,
+  `thoi_diem_xu_ly` datetime DEFAULT NULL,
+  `lich_su_lich_lam` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`lich_su_lich_lam`)),
+  `lich_dich_id` bigint(20) unsigned DEFAULT NULL,
+  `phien_ban_dong_y` varchar(64) DEFAULT NULL,
+  `thoi_diem_phan_hoi` datetime DEFAULT NULL,
   PRIMARY KEY (`id`),
-  KEY `shift_exchange_requests_to_employee_id_foreign` (`to_employee_id`),
-  KEY `shift_exchange_requests_work_schedule_id_foreign` (`work_schedule_id`),
-  KEY `shift_exchange_requests_approved_by_id_foreign` (`approved_by_id`),
-  KEY `ser_status_idx` (`from_employee_id`,`to_employee_id`,`status`),
-  KEY `shift_exchange_requests_store_id_status_index` (`store_id`,`status`),
-  KEY `shift_exchange_requests_target_schedule_id_status_index` (`target_schedule_id`,`status`),
-  CONSTRAINT `shift_exchange_requests_approved_by_id_foreign` FOREIGN KEY (`approved_by_id`) REFERENCES `users` (`id`) ON DELETE SET NULL,
-  CONSTRAINT `shift_exchange_requests_from_employee_id_foreign` FOREIGN KEY (`from_employee_id`) REFERENCES `employees` (`id`) ON DELETE CASCADE,
-  CONSTRAINT `shift_exchange_requests_store_id_foreign` FOREIGN KEY (`store_id`) REFERENCES `stores` (`id`),
-  CONSTRAINT `shift_exchange_requests_target_schedule_id_foreign` FOREIGN KEY (`target_schedule_id`) REFERENCES `work_schedules` (`id`),
-  CONSTRAINT `shift_exchange_requests_to_employee_id_foreign` FOREIGN KEY (`to_employee_id`) REFERENCES `employees` (`id`) ON DELETE CASCADE,
-  CONSTRAINT `shift_exchange_requests_work_schedule_id_foreign` FOREIGN KEY (`work_schedule_id`) REFERENCES `work_schedules` (`id`) ON DELETE CASCADE
+  KEY `shift_exchange_requests_to_employee_id_foreign` (`nhan_vien_nhan_id`),
+  KEY `shift_exchange_requests_work_schedule_id_foreign` (`lich_lam_viec_id`),
+  KEY `shift_exchange_requests_approved_by_id_foreign` (`nguoi_duyet_id`),
+  KEY `ser_status_idx` (`nhan_vien_gui_id`,`nhan_vien_nhan_id`,`trang_thai`),
+  KEY `shift_exchange_requests_store_id_status_index` (`cua_hang_id`,`trang_thai`),
+  KEY `shift_exchange_requests_target_schedule_id_status_index` (`lich_dich_id`,`trang_thai`),
+  CONSTRAINT `shift_exchange_requests_approved_by_id_foreign` FOREIGN KEY (`nguoi_duyet_id`) REFERENCES `tai_khoan` (`id`) ON DELETE SET NULL,
+  CONSTRAINT `shift_exchange_requests_from_employee_id_foreign` FOREIGN KEY (`nhan_vien_gui_id`) REFERENCES `nhan_vien` (`id`) ON DELETE CASCADE,
+  CONSTRAINT `shift_exchange_requests_store_id_foreign` FOREIGN KEY (`cua_hang_id`) REFERENCES `cua_hang` (`id`),
+  CONSTRAINT `shift_exchange_requests_target_schedule_id_foreign` FOREIGN KEY (`lich_dich_id`) REFERENCES `lich_lam_viec` (`id`),
+  CONSTRAINT `shift_exchange_requests_to_employee_id_foreign` FOREIGN KEY (`nhan_vien_nhan_id`) REFERENCES `nhan_vien` (`id`) ON DELETE CASCADE,
+  CONSTRAINT `shift_exchange_requests_work_schedule_id_foreign` FOREIGN KEY (`lich_lam_viec_id`) REFERENCES `lich_lam_viec` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
-LOCK TABLES `shift_exchange_requests` WRITE;
-/*!40000 ALTER TABLE `shift_exchange_requests` DISABLE KEYS */;
-INSERT INTO `shift_exchange_requests` VALUES (1,2,3,8,NULL,'Demo Phase 5 · Đổi ca với đồng nghiệp','pending',NULL,NULL,'2026-12-09 14:45:23','2026-12-09 14:45:23',1,NULL,'{\"before\":[{\"id\":8,\"employee_id\":2,\"shift_id\":3,\"store_id\":1,\"work_date\":\"2026-12-19\",\"shift_name\":\"Ca chi\\u1ec1u \\u00b7 Demo Phase 5\",\"start_time\":\"14:00:00\",\"end_time\":\"20:00:00\",\"status\":\"scheduled\",\"attendance_version\":0},{\"id\":9,\"employee_id\":3,\"shift_id\":4,\"store_id\":1,\"work_date\":\"2026-12-20\",\"shift_name\":\"Ca \\u0111\\u00eam \\u00b7 Demo Phase 5\",\"start_time\":\"22:00:00\",\"end_time\":\"06:00:00\",\"status\":\"scheduled\",\"attendance_version\":0}]}',9,'80f45c6fb46103a4bb860cfa95fd5c2011dd710aa044b6c4f811dbc3a2d35ae8',NULL);
-/*!40000 ALTER TABLE `shift_exchange_requests` ENABLE KEYS */;
+LOCK TABLES `yeu_cau_doi_ca` WRITE;
+/*!40000 ALTER TABLE `yeu_cau_doi_ca` DISABLE KEYS */;
+INSERT INTO `yeu_cau_doi_ca` VALUES (1,2,3,8,NULL,'Đổi lịch để giải quyết việc cá nhân','pending',NULL,NULL,'2026-12-09 14:45:23','2026-12-09 14:45:23',1,NULL,'{\"before\":[{\"id\":8,\"employee_id\":2,\"shift_id\":3,\"store_id\":1,\"work_date\":\"2026-12-19\",\"shift_name\":\"Ca chi\\u1ec1u ph\\u1ee5c v\\u1ee5\",\"start_time\":\"14:00:00\",\"end_time\":\"20:00:00\",\"status\":\"scheduled\",\"attendance_version\":0},{\"id\":9,\"employee_id\":3,\"shift_id\":4,\"store_id\":1,\"work_date\":\"2026-12-20\",\"shift_name\":\"Ca khuya ph\\u1ee5c v\\u1ee5\",\"start_time\":\"22:00:00\",\"end_time\":\"06:00:00\",\"status\":\"scheduled\",\"attendance_version\":0}]}',9,'80f45c6fb46103a4bb860cfa95fd5c2011dd710aa044b6c4f811dbc3a2d35ae8',NULL);
+/*!40000 ALTER TABLE `yeu_cau_doi_ca` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `shifts` (
+CREATE TABLE `ca_lam_viec` (
   `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
-  `store_id` bigint(20) unsigned NOT NULL,
-  `position_id` bigint(20) unsigned DEFAULT NULL,
-  `name` varchar(255) NOT NULL,
-  `code` varchar(255) NOT NULL,
-  `start_time` time NOT NULL,
-  `end_time` time NOT NULL,
-  `break_minutes` int(10) unsigned NOT NULL DEFAULT 0,
-  `is_active` tinyint(1) NOT NULL DEFAULT 1,
+  `cua_hang_id` bigint(20) unsigned NOT NULL,
+  `chuc_vu_id` bigint(20) unsigned DEFAULT NULL,
+  `ten` varchar(255) NOT NULL,
+  `ma` varchar(255) NOT NULL,
+  `gio_bat_dau` time NOT NULL,
+  `gio_ket_thuc` time NOT NULL,
+  `so_phut_nghi` int(10) unsigned NOT NULL DEFAULT 0,
+  `dang_hoat_dong` tinyint(1) NOT NULL DEFAULT 1,
   `deleted_at` timestamp NULL DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`),
-  UNIQUE KEY `shifts_code_unique` (`code`),
-  KEY `shifts_position_id_foreign` (`position_id`),
-  KEY `shifts_store_id_is_active_index` (`store_id`,`is_active`),
-  CONSTRAINT `shifts_position_id_foreign` FOREIGN KEY (`position_id`) REFERENCES `positions` (`id`),
-  CONSTRAINT `shifts_store_id_foreign` FOREIGN KEY (`store_id`) REFERENCES `stores` (`id`)
+  UNIQUE KEY `shifts_code_unique` (`ma`),
+  KEY `shifts_position_id_foreign` (`chuc_vu_id`),
+  KEY `shifts_store_id_is_active_index` (`cua_hang_id`,`dang_hoat_dong`),
+  CONSTRAINT `shifts_position_id_foreign` FOREIGN KEY (`chuc_vu_id`) REFERENCES `chuc_vu` (`id`),
+  CONSTRAINT `shifts_store_id_foreign` FOREIGN KEY (`cua_hang_id`) REFERENCES `cua_hang` (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
-LOCK TABLES `shifts` WRITE;
-/*!40000 ALTER TABLE `shifts` DISABLE KEYS */;
-INSERT INTO `shifts` VALUES (1,1,NULL,'Ca chiều mẫu','DEMO-WF-CHIEU','14:00:00','20:00:00',30,1,NULL,'2026-12-09 14:45:23','2026-12-09 14:45:23'),(2,1,NULL,'Ca tối mẫu','DEMO-WF-TOI','22:00:00','06:30:00',30,1,NULL,'2026-12-09 14:45:23','2026-12-09 14:45:23'),(3,1,NULL,'Ca chiều · Demo Phase 5','P5-DEMO-PM','14:00:00','20:00:00',30,1,NULL,'2026-12-09 14:45:23','2026-12-09 14:45:23'),(4,1,NULL,'Ca đêm · Demo Phase 5','P5-DEMO-NIGHT','22:00:00','06:00:00',30,1,NULL,'2026-12-09 14:45:23','2026-12-09 14:45:23');
-/*!40000 ALTER TABLE `shifts` ENABLE KEYS */;
+LOCK TABLES `ca_lam_viec` WRITE;
+/*!40000 ALTER TABLE `ca_lam_viec` DISABLE KEYS */;
+INSERT INTO `ca_lam_viec` VALUES (1,1,NULL,'Ca chiều nhà hàng','BS-CH-01','14:00:00','20:00:00',30,1,NULL,'2026-12-09 14:45:23','2026-12-09 14:45:23'),(2,1,NULL,'Ca khuya đóng quán','BS-DEM-01','22:00:00','06:30:00',30,1,NULL,'2026-12-09 14:45:23','2026-12-09 14:45:23'),(3,1,NULL,'Ca chiều phục vụ','BS-CH-02','14:00:00','20:00:00',30,1,NULL,'2026-12-09 14:45:23','2026-12-09 14:45:23'),(4,1,NULL,'Ca khuya phục vụ','BS-DEM-02','22:00:00','06:00:00',30,1,NULL,'2026-12-09 14:45:23','2026-12-09 14:45:23');
+/*!40000 ALTER TABLE `ca_lam_viec` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `stores` (
+CREATE TABLE `cua_hang` (
   `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
-  `name` varchar(255) NOT NULL,
-  `address` varchar(255) NOT NULL,
-  `phone` varchar(255) NOT NULL,
+  `ten` varchar(255) NOT NULL,
+  `dia_chi` varchar(255) NOT NULL,
+  `so_dien_thoai` varchar(255) NOT NULL,
   `email` varchar(255) DEFAULT NULL,
-  `manager_name` varchar(255) DEFAULT NULL,
-  `is_active` tinyint(1) NOT NULL DEFAULT 1,
+  `ten_quan_ly` varchar(255) DEFAULT NULL,
+  `dang_hoat_dong` tinyint(1) NOT NULL DEFAULT 1,
   `deleted_at` timestamp NULL DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`),
-  KEY `stores_is_active_index` (`is_active`)
+  KEY `stores_is_active_index` (`dang_hoat_dong`)
 ) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
-LOCK TABLES `stores` WRITE;
-/*!40000 ALTER TABLE `stores` DISABLE KEYS */;
-INSERT INTO `stores` VALUES (1,'A Choén Bến Sông','12 đường Bếp Tre, phường An Khánh, TP. Hồ Chí Minh','0900000101',NULL,NULL,1,NULL,'2026-12-09 14:45:21','2026-12-09 14:45:21'),(2,'A Choén Vườn Mía','45 đường Vườn Mía, phường Hải Châu, Đà Nẵng','0900000102',NULL,NULL,1,NULL,'2026-12-09 14:45:21','2026-12-09 14:45:21');
-/*!40000 ALTER TABLE `stores` ENABLE KEYS */;
+LOCK TABLES `cua_hang` WRITE;
+/*!40000 ALTER TABLE `cua_hang` DISABLE KEYS */;
+INSERT INTO `cua_hang` VALUES (1,'A Choén Bến Sông','12 đường Bếp Tre, phường An Khánh, TP. Hồ Chí Minh','0900000101',NULL,NULL,1,NULL,'2026-12-09 14:45:21','2026-12-09 14:45:21'),(2,'A Choén Vườn Mía','45 đường Vườn Mía, phường Hải Châu, Đà Nẵng','0900000102',NULL,NULL,1,NULL,'2026-12-09 14:45:21','2026-12-09 14:45:21');
+/*!40000 ALTER TABLE `cua_hang` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `users` (
+CREATE TABLE `tai_khoan` (
   `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
-  `name` varchar(255) NOT NULL,
+  `ten` varchar(255) NOT NULL,
   `email` varchar(255) NOT NULL,
   `email_verified_at` timestamp NULL DEFAULT NULL,
   `password` varchar(255) NOT NULL,
-  `role_id` bigint(20) unsigned DEFAULT NULL,
+  `vai_tro_id` bigint(20) unsigned DEFAULT NULL,
   `remember_token` varchar(100) DEFAULT NULL,
   `deleted_at` timestamp NULL DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   `session_version` bigint(20) unsigned NOT NULL DEFAULT 0,
-  `is_active` tinyint(1) NOT NULL DEFAULT 1,
+  `dang_hoat_dong` tinyint(1) NOT NULL DEFAULT 1,
   PRIMARY KEY (`id`),
   UNIQUE KEY `users_email_unique` (`email`),
-  KEY `users_role_id_foreign` (`role_id`),
-  CONSTRAINT `users_role_id_foreign` FOREIGN KEY (`role_id`) REFERENCES `roles` (`id`)
+  KEY `users_role_id_foreign` (`vai_tro_id`),
+  CONSTRAINT `users_role_id_foreign` FOREIGN KEY (`vai_tro_id`) REFERENCES `vai_tro` (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
-LOCK TABLES `users` WRITE;
-/*!40000 ALTER TABLE `users` DISABLE KEYS */;
-INSERT INTO `users` VALUES (1,'Nguyễn Minh An','admin@achoen.com',NULL,'$2y$12$S8s9B1cBb3YPckr54/caDu2mEHuvJwAUxLea2QiR0Tvl2RvDVXHlW',1,NULL,NULL,'2026-12-09 14:45:21','2026-12-09 14:45:21',0,1),(2,'Trần Thảo Linh','manager@achoen.com',NULL,'$2y$12$GIshLbyF6oo.78juKLImLuucMPd2L3qXFVrCp4jDZCfC6t7kfB6Le',2,NULL,NULL,'2026-12-09 14:45:22','2026-12-09 14:45:22',0,1),(3,'Lê Gia Hân','employee@achoen.com',NULL,'$2y$12$HvkuLjzEK7DP3.nWIOyLFugHYojDX1G4hLz4M/CcDfDwbUpFvD9dG',3,NULL,NULL,'2026-12-09 14:45:22','2026-12-09 14:45:22',0,1),(4,'Ngô Minh Khoa (Demo)','colleague@achoen.test',NULL,'$2y$12$xJxDLVs/FRBFQ89v5TNazOP4moulBaqrxcfQa3whqBxmVFNmB4dRq',3,NULL,NULL,'2026-12-09 14:45:23','2026-12-09 14:45:23',0,1);
-/*!40000 ALTER TABLE `users` ENABLE KEYS */;
+LOCK TABLES `tai_khoan` WRITE;
+/*!40000 ALTER TABLE `tai_khoan` DISABLE KEYS */;
+INSERT INTO `tai_khoan` VALUES (1,'Nguyễn Minh An','admin@achoen.com',NULL,'$2y$12$S8s9B1cBb3YPckr54/caDu2mEHuvJwAUxLea2QiR0Tvl2RvDVXHlW',1,NULL,NULL,'2026-12-09 14:45:21','2026-12-09 14:45:21',0,1),(2,'Trần Thảo Linh','manager@achoen.com',NULL,'$2y$12$GIshLbyF6oo.78juKLImLuucMPd2L3qXFVrCp4jDZCfC6t7kfB6Le',2,NULL,NULL,'2026-12-09 14:45:22','2026-12-09 14:45:22',0,1),(3,'Lê Gia Hân','employee@achoen.com',NULL,'$2y$12$HvkuLjzEK7DP3.nWIOyLFugHYojDX1G4hLz4M/CcDfDwbUpFvD9dG',3,NULL,NULL,'2026-12-09 14:45:22','2026-12-09 14:45:22',0,1),(4,'Ngô Minh Khoa','colleague@achoen.test',NULL,'$2y$12$xJxDLVs/FRBFQ89v5TNazOP4moulBaqrxcfQa3whqBxmVFNmB4dRq',3,NULL,NULL,'2026-12-09 14:45:23','2026-12-09 14:45:23',0,1);
+/*!40000 ALTER TABLE `tai_khoan` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `work_schedules` (
+CREATE TABLE `lich_lam_viec` (
   `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
-  `employee_id` bigint(20) unsigned NOT NULL,
-  `shift_id` bigint(20) unsigned NOT NULL,
-  `store_id` bigint(20) unsigned NOT NULL,
-  `work_date` date NOT NULL,
-  `check_in_time` time DEFAULT NULL,
-  `check_out_time` time DEFAULT NULL,
-  `status` varchar(255) NOT NULL DEFAULT 'scheduled',
-  `notes` text DEFAULT NULL,
+  `nhan_vien_id` bigint(20) unsigned NOT NULL,
+  `ca_lam_viec_id` bigint(20) unsigned NOT NULL,
+  `cua_hang_id` bigint(20) unsigned NOT NULL,
+  `ngay_lam_viec` date NOT NULL,
+  `gio_vao` time DEFAULT NULL,
+  `gio_ra` time DEFAULT NULL,
+  `trang_thai` varchar(255) NOT NULL DEFAULT 'scheduled',
+  `ghi_chu` text DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
-  `attendance_version` bigint(20) unsigned NOT NULL DEFAULT 0,
-  `cancelled_by_leave_request_id` bigint(20) unsigned DEFAULT NULL,
+  `phien_ban_cham_cong` bigint(20) unsigned NOT NULL DEFAULT 0,
+  `yeu_cau_nghi_phep_huy_id` bigint(20) unsigned DEFAULT NULL,
   PRIMARY KEY (`id`),
-  UNIQUE KEY `work_schedules_employee_id_work_date_unique` (`employee_id`,`work_date`),
-  KEY `work_schedules_shift_id_foreign` (`shift_id`),
-  KEY `work_schedules_store_id_work_date_shift_id_index` (`store_id`,`work_date`,`shift_id`),
-  KEY `work_schedules_cancelled_by_leave_request_id_foreign` (`cancelled_by_leave_request_id`),
-  CONSTRAINT `work_schedules_cancelled_by_leave_request_id_foreign` FOREIGN KEY (`cancelled_by_leave_request_id`) REFERENCES `leave_requests` (`id`),
-  CONSTRAINT `work_schedules_employee_id_foreign` FOREIGN KEY (`employee_id`) REFERENCES `employees` (`id`) ON DELETE CASCADE,
-  CONSTRAINT `work_schedules_shift_id_foreign` FOREIGN KEY (`shift_id`) REFERENCES `shifts` (`id`),
-  CONSTRAINT `work_schedules_store_id_foreign` FOREIGN KEY (`store_id`) REFERENCES `stores` (`id`)
+  UNIQUE KEY `work_schedules_employee_id_work_date_unique` (`nhan_vien_id`,`ngay_lam_viec`),
+  KEY `work_schedules_shift_id_foreign` (`ca_lam_viec_id`),
+  KEY `work_schedules_store_id_work_date_shift_id_index` (`cua_hang_id`,`ngay_lam_viec`,`ca_lam_viec_id`),
+  KEY `work_schedules_cancelled_by_leave_request_id_foreign` (`yeu_cau_nghi_phep_huy_id`),
+  CONSTRAINT `work_schedules_cancelled_by_leave_request_id_foreign` FOREIGN KEY (`yeu_cau_nghi_phep_huy_id`) REFERENCES `yeu_cau_nghi_phep` (`id`),
+  CONSTRAINT `work_schedules_employee_id_foreign` FOREIGN KEY (`nhan_vien_id`) REFERENCES `nhan_vien` (`id`) ON DELETE CASCADE,
+  CONSTRAINT `work_schedules_shift_id_foreign` FOREIGN KEY (`ca_lam_viec_id`) REFERENCES `ca_lam_viec` (`id`),
+  CONSTRAINT `work_schedules_store_id_foreign` FOREIGN KEY (`cua_hang_id`) REFERENCES `cua_hang` (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
-LOCK TABLES `work_schedules` WRITE;
-/*!40000 ALTER TABLE `work_schedules` DISABLE KEYS */;
-INSERT INTO `work_schedules` VALUES (1,2,1,1,'2026-12-05','14:00:00','20:00:00','completed','Dữ liệu demo Workforce','2026-12-09 14:45:23','2026-12-09 14:45:23',1,NULL),(2,2,2,1,'2026-12-07','22:08:00','06:25:00','completed','Dữ liệu demo Workforce','2026-12-09 14:45:23','2026-12-09 14:45:23',1,NULL),(3,2,1,1,'2026-12-09','14:00:00','20:00:00','completed','Dữ liệu demo Workforce','2026-12-09 14:45:23','2026-12-09 14:45:23',1,NULL),(4,2,1,1,'2026-12-11',NULL,NULL,'scheduled','Dữ liệu demo Workforce','2026-12-09 14:45:23','2026-12-09 14:45:23',0,NULL),(5,2,2,1,'2026-12-13',NULL,NULL,'scheduled','Dữ liệu demo Workforce','2026-12-09 14:45:23','2026-12-09 14:45:23',0,NULL),(6,3,4,1,'2026-12-08','22:00:00','06:00:00','completed','Dữ liệu demo Phase 5','2026-12-09 14:45:23','2026-12-09 14:45:23',1,NULL),(7,2,3,1,'2026-12-18',NULL,NULL,'scheduled','Dữ liệu demo Phase 5','2026-12-09 14:45:23','2026-12-09 14:45:23',0,NULL),(8,2,3,1,'2026-12-19',NULL,NULL,'scheduled','Dữ liệu demo Phase 5','2026-12-09 14:45:23','2026-12-09 14:45:23',0,NULL),(9,3,4,1,'2026-12-20',NULL,NULL,'scheduled','Dữ liệu demo Phase 5','2026-12-09 14:45:23','2026-12-09 14:45:23',0,NULL);
-/*!40000 ALTER TABLE `work_schedules` ENABLE KEYS */;
+LOCK TABLES `lich_lam_viec` WRITE;
+/*!40000 ALTER TABLE `lich_lam_viec` DISABLE KEYS */;
+INSERT INTO `lich_lam_viec` VALUES (1,2,1,1,'2026-12-05','14:00:00','20:00:00','completed','Phân ca phục vụ tại Bến Sông','2026-12-09 14:45:23','2026-12-09 14:45:23',1,NULL),(2,2,2,1,'2026-12-07','22:08:00','06:25:00','completed','Phân ca phục vụ tại Bến Sông','2026-12-09 14:45:23','2026-12-09 14:45:23',1,NULL),(3,2,1,1,'2026-12-09','14:00:00','20:00:00','completed','Phân ca phục vụ tại Bến Sông','2026-12-09 14:45:23','2026-12-09 14:45:23',1,NULL),(4,2,1,1,'2026-12-11',NULL,NULL,'scheduled','Phân ca phục vụ tại Bến Sông','2026-12-09 14:45:23','2026-12-09 14:45:23',0,NULL),(5,2,2,1,'2026-12-13',NULL,NULL,'scheduled','Phân ca phục vụ tại Bến Sông','2026-12-09 14:45:23','2026-12-09 14:45:23',0,NULL),(6,3,4,1,'2026-12-08','22:00:00','06:00:00','completed','Phân ca phục vụ','2026-12-09 14:45:23','2026-12-09 14:45:23',1,NULL),(7,2,3,1,'2026-12-18',NULL,NULL,'scheduled','Phân ca phục vụ','2026-12-09 14:45:23','2026-12-09 14:45:23',0,NULL),(8,2,3,1,'2026-12-19',NULL,NULL,'scheduled','Phân ca phục vụ','2026-12-09 14:45:23','2026-12-09 14:45:23',0,NULL),(9,3,4,1,'2026-12-20',NULL,NULL,'scheduled','Phân ca phục vụ','2026-12-09 14:45:23','2026-12-09 14:45:23',0,NULL);
+/*!40000 ALTER TABLE `lich_lam_viec` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
 

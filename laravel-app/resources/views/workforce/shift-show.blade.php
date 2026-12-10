@@ -3,8 +3,8 @@
 @section('breadcrumb', 'Ca làm')
 @section('hrm')
 <x-hrm-details title="Chi tiết ca làm" :fields="[
-    'Ca làm' => $shift->name, 'Mã ca' => $shift->code, 'Cửa hàng' => $shift->store?->name, 'Chức vụ' => $shift->position?->name,
-    'Giờ bắt đầu' => $shift->start_time, 'Giờ kết thúc' => $shift->end_time.($shift->end_time < $shift->start_time ? ' (+1 ngày)' : ''),
-    'Nghỉ' => $shift->break_minutes.' phút', 'Thời lượng dự kiến' => $shift->durationMinutes().' phút',
+    'Ca làm' => $shift->ten, 'Mã ca' => $shift->ma, 'Cửa hàng' => $shift->store?->ten, 'Chức vụ' => $shift->position?->ten,
+    'Giờ bắt đầu' => $shift->gio_bat_dau, 'Giờ kết thúc' => $shift->gio_ket_thuc.($shift->gio_ket_thuc < $shift->gio_bat_dau ? ' (+1 ngày)' : ''),
+    'Nghỉ' => $shift->so_phut_nghi.' phút', 'Thời lượng dự kiến' => $shift->soPhutLamViec().' phút',
 ]" :back="route('shifts.index')" :edit="route('shifts.edit', $shift)" />
 @endsection

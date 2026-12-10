@@ -4,7 +4,7 @@ DirectoryIndex index.php
 RewriteEngine On
 
 RewriteRule ^(?:index\.php)?$ - [L]
-RewriteRule ^assets/(css/(?:app|dashboard|hrm|workforce|phase-five)\.css|js/(?:theme|login|dashboard|hrm|workforce|phase-five)\.js|images/login-bg\.jpg)$ laravel-app/public/assets/$1 [END]
+RewriteRule ^assets/(css/(?:app|dashboard|hrm|workforce|yeu-cau-luong)\.css|js/(?:theme|login|dashboard|hrm|workforce|yeu-cau-luong)\.js|images/login-bg\.jpg)$ laravel-app/public/assets/$1 [END]
 RewriteRule ^(?:login|logout|dashboard|settings)/?$ index.php [END]
 RewriteRule ^(?:employees|stores|positions|shifts|schedules)(?:/(?:create|[0-9]+(?:/edit)?))?/?$ index.php [END]
 RewriteRule ^profile(?:/password)?/?$ index.php [END]

@@ -13,7 +13,7 @@
     <div><a class="button button-primary" href="{{ route($base.'.create') }}" data-record-dialog>{{ $leave ? 'Tạo yêu cầu nghỉ phép' : 'Tạo yêu cầu đổi ca' }}</a></div>
 @endif
 <x-hrm-errors />
-<form class="card phase-filters" method="get" action="{{ route($base.'.index') }}">
+<form class="card yeu-cau-luong-filters" method="get" action="{{ route($base.'.index') }}">
     <x-hrm-input name="start_date" label="Từ ngày" type="date" :value="$filters['start_date'] ?? null" />
     <x-hrm-input name="end_date" label="Đến ngày" type="date" :value="$filters['end_date'] ?? null" />
     <x-hrm-input name="status" label="Trạng thái" :options="$leave ? \Illuminate\Support\Arr::except(Display::REQUEST, ['accepted','declined']) : Display::REQUEST" :value="$filters['status'] ?? null" placeholder="Tất cả trạng thái" />
@@ -27,14 +27,14 @@
     <x-hrm-empty title="Không có yêu cầu" description="Thử thay đổi bộ lọc." :reset="route($base.'.index')" />
 @else
     <div class="card hrm-table-frame" tabindex="0" role="region" aria-label="Danh sách yêu cầu">
-        <table class="hrm-table phase-table">
+        <table class="hrm-table yeu-cau-luong-table">
             <thead><tr><th>Yêu cầu</th><th>Cửa hàng</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
             <tbody>
                 @foreach($rows as $item)
-                    @php($row = (new \App\Http\Resources\WorkforceRequestResource($item))->resolve(request()))
+                    @php($row = (new \App\Http\Resources\TaiNguyenYeuCauNhanSu($item))->resolve(request()))
                     <tr><td>
                         <strong>{{ $leave ? Display::LEAVE[$row['leave_type']] ?? '—' : ($row['from_employee']['name'] ?? '—').' → '.($row['to_employee']['name'] ?? '—') }}</strong>
-                        <p class="muted phase-small">{{ $leave ? ($row['employee']['name'] ?? '—').' · '.Display::date($row['start_date']).' – '.Display::date($row['end_date']) : ($employee ? ($row['direction'] === 'incoming' ? 'Yêu cầu đến' : 'Yêu cầu đi') : $row['reason']) }}</p>
+                        <p class="muted yeu-cau-luong-small">{{ $leave ? ($row['employee']['name'] ?? '—').' · '.Display::date($row['start_date']).' – '.Display::date($row['end_date']) : ($employee ? ($row['direction'] === 'incoming' ? 'Yêu cầu đến' : 'Yêu cầu đi') : $row['reason']) }}</p>
                     </td><td>{{ $row['store_name'] ?? '—' }}</td><td><x-work-status :status="$row['status']" :labels="Display::REQUEST" /></td>
                     <td><a class="button button-small button-outline" href="{{ route($base.'.show', $row['id']) }}" data-record-dialog>Xem chi tiết</a></td></tr>
                 @endforeach

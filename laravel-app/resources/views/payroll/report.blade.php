@@ -53,7 +53,7 @@
         @endforeach
     </svg>
     <div class="report-legend"><span class="scheduled">Ca đã xếp</span><span class="completed">Ca hoàn tất</span><span class="on_time">Vào đúng giờ</span></div>
-    <details class="phase-divider"><summary>Dữ liệu theo ngày</summary>
+    <details class="yeu-cau-luong-divider"><summary>Dữ liệu theo ngày</summary>
         <div class="hrm-table-frame"><table class="hrm-table"><thead><tr><th>Ngày</th><th>Ca đã xếp</th><th>Ca hoàn tất</th><th>Vào đúng giờ</th></tr></thead>
             <tbody>@foreach($series as $day)<tr><td>{{ Display::date($day['date']) }}</td><td>{{ $day['scheduled'] }}</td><td>{{ $day['completed'] }}</td><td>{{ $day['on_time'] }}</td></tr>@endforeach</tbody></table></div>
     </details>

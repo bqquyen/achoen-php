@@ -12,12 +12,12 @@
         @csrf
         @if($editing) @method('PUT') @endif
         <div class="record-fields">
-            <x-hrm-input name="name" label="Tên cửa hàng" :value="$store->name" required maxlength="150" />
-            <x-hrm-input name="address" label="Địa chỉ" :value="$store->address" required maxlength="255" />
-            <x-hrm-input name="phone" label="Số điện thoại" :value="$store->phone" required maxlength="20" />
+            <x-hrm-input name="name" label="Tên cửa hàng" :value="$store->ten" required maxlength="150" />
+            <x-hrm-input name="address" label="Địa chỉ" :value="$store->dia_chi" required maxlength="255" />
+            <x-hrm-input name="phone" label="Số điện thoại" :value="$store->so_dien_thoai" required maxlength="20" />
             <x-hrm-input name="email" label="Email" type="email" :value="$store->email" maxlength="150" />
-            <x-hrm-input name="manager_name" label="Quản lý" :value="$store->manager_name" maxlength="100" />
-            <x-hrm-input name="is_active" label="Hoạt động" type="checkbox" :value="$store->is_active" />
+            <x-hrm-input name="manager_name" label="Quản lý" :value="$store->ten_quan_ly" maxlength="100" />
+            <x-hrm-input name="is_active" label="Hoạt động" type="checkbox" :value="$store->dang_hoat_dong" />
         </div>
         <x-hrm-errors />
         <div class="record-actions"><button class="button button-primary" type="submit">Lưu</button>

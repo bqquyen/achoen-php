@@ -2,7 +2,7 @@
 
 namespace App\Http\Requests\Workforce;
 
-use App\Models\Shift;
+use App\Models\CaLamViec;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -14,21 +14,21 @@ class ShiftUpdateRequest extends FormRequest
         $shift = $this->route('shift');
 
         return $user->can('update', $shift)
-            && ($user->isAdmin() || ! $this->has('store_id') || (string) $shift->store_id === (string) $this->input('store_id'));
+            && ($user->isAdmin() || ! $this->has('store_id') || (string) $shift->cua_hang_id === (string) $this->input('store_id'));
     }
 
     public function rules(): array
     {
         return [
-            'store_id' => ['sometimes', 'required', Rule::exists('stores', 'id')->whereNull('deleted_at')->where('is_active', true)],
-            'position_id' => ['nullable', Rule::exists('positions', 'id')->whereNull('deleted_at')->where('is_active', true)],
+            'store_id' => ['sometimes', 'required', Rule::exists('cua_hang', 'id')->whereNull('deleted_at')->where('dang_hoat_dong', true)],
+            'position_id' => ['nullable', Rule::exists('chuc_vu', 'id')->whereNull('deleted_at')->where('dang_hoat_dong', true)],
             'name' => ['sometimes', 'required', 'string', 'max:100'],
             'code' => [
                 'sometimes',
                 'required',
                 'string',
                 'max:20',
-                Rule::unique('shifts', 'code')->ignore($this->route('shift')),
+                Rule::unique('ca_lam_viec', 'ma')->ignore($this->route('shift')),
             ],
             'start_time' => ['sometimes', 'required', 'date_format:H:i,H:i:s'],
             'end_time' => ['sometimes', 'required', 'date_format:H:i,H:i:s'],

@@ -2,7 +2,7 @@
 
 namespace App\Http\Requests\Workforce;
 
-use App\Services\AttendanceClock;
+use App\Services\DongHoChamCong;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -15,7 +15,7 @@ class AttendanceListRequest extends FormRequest
             'end_date' => ['nullable', 'required_with:start_date', 'date_format:Y-m-d', 'after_or_equal:start_date'],
             'store_id' => ['nullable', 'integer', 'min:1'],
             'search' => ['nullable', 'string', 'max:100'],
-            'status' => ['nullable', Rule::in(AttendanceClock::STATES)],
+            'status' => ['nullable', Rule::in(DongHoChamCong::STATES)],
             'sort' => ['nullable', Rule::in(['work_date', 'employee_code'])],
             'direction' => ['nullable', Rule::in(['asc', 'desc'])],
             'page' => ['nullable', 'integer', 'min:1'],

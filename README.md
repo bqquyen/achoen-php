@@ -41,12 +41,14 @@ Laravel 12 MVC, Blade, HTML/CSS/JavaScript, MariaDB 10.4 và Apache XAMPP. Ứng
 
 4. Tạo database trống `achoen_php` kiểu `utf8mb4`, rồi chọn **một** cách khởi tạo.
 
-   - **phpMyAdmin:** chọn database `achoen_php`, mở **Import/Nhập**, chọn [achoen_php.sql](database/achoen_php.sql). File chứa schema và dữ liệu demo tổng hợp, chỉ dùng với database trống.
-   - **Laravel:** chạy `/opt/lampp/bin/php laravel-app/artisan migrate --seed`. Seeder tạo dữ liệu demo theo ngày chạy.
+   - **phpMyAdmin:** chọn database `achoen_php`, mở **Import/Nhập**, chọn [achoen_php.sql](database/achoen_php.sql). File chứa schema và dữ liệu mẫu tổng hợp, chỉ dùng với database trống.
+   - **Laravel:** chạy `/opt/lampp/bin/php laravel-app/artisan migrate --seed`. Seeder tạo dữ liệu mẫu theo ngày chạy.
 
 5. Mở [http://localhost/php-study/achoen-php/](http://localhost/php-study/achoen-php/). Quy tắc Apache chỉ phục vụ route và asset được liệt kê. Truy cập trực tiếp `laravel-app/.env` hoặc `database/achoen_php.sql` dưới URL ứng dụng sẽ trả 403.
 
-## Tài khoản demo local
+Cơ sở dữ liệu đang sử dụng có hướng dẫn cập nhật và khôi phục riêng trong [tài liệu bảo trì](docs/maintenance/VERIFICATION.md).
+
+## Tài khoản mẫu cục bộ
 
 | Vai trò | Email | Mật khẩu |
 | --- | --- | --- |
@@ -55,10 +57,10 @@ Laravel 12 MVC, Blade, HTML/CSS/JavaScript, MariaDB 10.4 và Apache XAMPP. Ứng
 | Employee | `employee@achoen.com` | `Employee123` |
 | Employee nhận đổi ca | `colleague@achoen.test` | `Colleague123!` |
 
-Có thể dùng yêu cầu **Demo Phase 5 · Nghỉ việc riêng** và **Demo Phase 5 · Đổi ca với đồng nghiệp** để thử duyệt. Admin mở kỳ **Demo Phase 5 · Lương theo giờ**, xác nhận bản nháp 288.000 ₫ và đăng nhập tài khoản đồng nghiệp để mở phiếu đã công bố. Nếu các ngày trong file SQL tĩnh đã qua, dùng phương án seeder cho cài đặt demo mới.
+Có thể dùng yêu cầu **Giải quyết việc gia đình** và **Đổi lịch để giải quyết việc cá nhân** để thử duyệt. Admin mở kỳ **Kỳ lương theo giờ · Bến Sông**, xác nhận bản nháp 288.000 ₫ và đăng nhập tài khoản đồng nghiệp để mở phiếu đã công bố. Nếu các ngày trong file SQL tĩnh đã qua, dùng phương án seeder cho cài đặt mẫu mới.
 
 ### Ảnh và giới hạn
 
-[Đăng nhập](docs/screenshots/laravel-login-light.png) · [Dashboard tối](docs/screenshots/laravel-dashboard-dark.png) · [Nhân viên](docs/screenshots/core-hrm-employees.png) · [Lịch tuần](docs/screenshots/workforce-schedules-week.png) · [Chấm công](docs/screenshots/workforce-attendance-dark.png) · [Nghỉ phép](docs/screenshots/phase5-leave-review.png) · [Bảng lương](docs/screenshots/phase5-payroll.png) · [Phiếu lương mobile](docs/screenshots/phase5-payslip-mobile.png) · [Cài đặt giao diện](docs/screenshots/final-settings-dark.png)
+[Đăng nhập](docs/screenshots/laravel-login-light.png) · [Dashboard tối](docs/screenshots/laravel-dashboard-dark.png) · [Nhân viên](docs/screenshots/core-hrm-employees.png) · [Lịch tuần](docs/screenshots/workforce-schedules-week.png) · [Chấm công](docs/screenshots/workforce-attendance-dark.png) · [Nghỉ phép](docs/screenshots/nghi-phep-xu-ly.png) · [Bảng lương](docs/screenshots/danh-sach-bang-luong.png) · [Phiếu lương mobile](docs/screenshots/phieu-luong-di-dong.png) · [Cài đặt giao diện](docs/screenshots/final-settings-dark.png)
 
 Ứng dụng ghi nhận trạng thái thanh toán, in phiếu qua trình duyệt và thông báo kết quả ngay trong giao diện. Tích hợp ngân hàng, dữ liệu thuế và gửi email nằm ngoài phạm vi đồ án. Xem [tài liệu database](docs/DATABASE.md).

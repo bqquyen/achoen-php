@@ -2,10 +2,10 @@
 @section('title', 'Tạo kỳ lương')
 @section('breadcrumb', 'Bảng lương')
 @section('hrm')
-<section class="card record-card phase-stack" data-record-content>
+<section class="card record-card yeu-cau-luong-stack" data-record-content>
     <h1 id="record-title">Tạo kỳ lương</h1>
     <p class="muted">Ngày bắt đầu và kết thúc đều được tính trong kỳ.</p>
-    <form action="{{ route('payroll-periods.store') }}" method="post" class="phase-stack">
+    <form action="{{ route('payroll-periods.store') }}" method="post" class="yeu-cau-luong-stack">
         @csrf
         <x-hrm-input name="name" label="Tên kỳ" maxlength="100" required />
         <div class="record-fields">
